@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una carta para ti</title>
+<meta name="claude:search" content="An animated anniversary card in Spanish (tarjeta de aniversario animada) with a Christmas look. Tap the envelope and two little penguins act out a love story in nine short chapters: the phrase about looking in the mirror, a letter that said yes, a first kiss on a beach at sunset and an I love you there later, a first concert, restaurant dinners, superhero movies, cruises and theme parks, her nieces and nephews, and today on the snow with a heart-shaped pebble and a mirror to tap. It ends under a lit Christmas tree with a music-box tune. Soft storybook drawings for phone screens.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b3a2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%239462de' d='M16 28.5C6 21.5 2 16.6 2 11.2 2 7 5.3 4 9.2 4c2.7 0 5.2 1.5 6.8 4 1.6-2.5 4.1-4 6.8-4C26.7 4 30 7 30 11.2c0 5.4-4 10.3-14 17.3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@700;800&amp;display=swap">
+<style>
+:root {
+  /* A storybook Christmas evening: lilac sky, snow, a tree. Everything is placed in a 100u x 177.78u
+     portrait box centred on the screen; sky, hills and bushes run on to the screen edges. */
+  --sky: #c4b5f4;
+  --snow: #fbf9ff;
+  --shade: rgba(122, 108, 196, .3);   /* shadows on the snow */
+  --ink: #553e23;        /* the brown line of the drawing: outlines and text */
+  --heart: #9462de;      /* her purple: hearts, the title, the seal */
+  --lilac: #b48cf0;
+  --coat: #5a5687;       /* the penguins' backs */
+  --paper: #fff3dc;
+  /* drawing colours that only the scenery uses */
+  --cloud: #efe9fd;
+  --hill: #e0d8f8;
+  --petal-sun: #f1cf64;
+  --font-display: "Fredoka", ui-rounded, "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
+p, h1, h2 { margin: 0; }
+
+#scene {
+  --u: min(1vw, 0.5625vh);   /* the script replaces this with an exact pixel size */
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #a996ea 0%, #bfaef2 26%, #dccffa 48%, #f6e1f4 63%, #fde8ee 100%);
+}
+:focus-visible { outline: calc(.7 * var(--u)) solid var(--heart); outline-offset: calc(.9 * var(--u)); }
+
+/* A soft outline around text, built from shadows so it works in every phone browser. */
+.halo {
+  --r: calc(.4 * var(--u));
+  --hc: #fff;
+  --hs: transparent;
+  --n: calc(var(--r) * -1);
+  --d: calc(var(--r) * .71); --nd: calc(var(--r) * -.71);
+  --a: calc(var(--r) * .92); --na: calc(var(--r) * -.92);
+  --b: calc(var(--r) * .38); --nb: calc(var(--r) * -.38);
+  text-shadow:
+    var(--r) 0 0 var(--hc), var(--n) 0 0 var(--hc), 0 var(--r) 0 var(--hc), 0 var(--n) 0 var(--hc),
+    var(--d) var(--d) 0 var(--hc), var(--nd) var(--d) 0 var(--hc), var(--d) var(--nd) 0 var(--hc), var(--nd) var(--nd) 0 var(--hc),
+    var(--a) var(--b) 0 var(--hc), var(--na) var(--b) 0 var(--hc), var(--a) var(--nb) 0 var(--hc), var(--na) var(--nb) 0 var(--hc),
+    var(--b) var(--a) 0 var(--hc), var(--nb) var(--a) 0 var(--hc), var(--b) var(--na) 0 var(--hc), var(--nb) var(--na) 0 var(--hc),
+    0 calc(var(--r) * 2.4) 0 var(--hs);
+}
+
+/* ---------- scenery that runs to the screen edges ---------- */
+.hills {
+  position: absolute; z-index: 2; left: 0; width: 100%; display: block;
+  top: calc(50% + 16.11 * var(--u)); height: calc(40 * var(--u));
+}
+.hills .back { fill: var(--hill); }
+.hills .front { fill: var(--snow); }
+.hills .edge { fill: none; stroke: #b7ace6; stroke-width: calc(.6 * var(--u)); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ground { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; top: calc(50% + 55.5 * var(--u)); background: var(--snow); }
+.bush { position: absolute; z-index: 5; bottom: calc(-1 * var(--u)); width: calc(38 * var(--u)); height: calc(19 * var(--u)); display: block; }
+.bush.left { left: calc(-1 * var(--u)); }
+.bush.right { right: calc(-1 * var(--u)); transform: scaleX(-1); }
+/* the string of lights across the top, and the snow that keeps falling */
+.lights { position: absolute; z-index: 5; left: 0; top: 0; width: 100%; height: calc(11 * var(--u)); pointer-events: none; }
+.lights svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.lights .a { animation: glow 1.8s ease-in-out infinite; }
+.lights .b { animation: glow 1.8s -.9s ease-in-out infinite; }
+#snow { position: absolute; z-index: 5; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+#snow i {
+  position: absolute; left: var(--fx); top: calc(-3 * var(--u));
+  width: calc(var(--fs) * var(--u)); height: calc(var(--fs) * var(--u)); border-radius: 50%;
+  background: #fff; opacity: var(--fo); box-shadow: 0 0 0 calc(.16 * var(--u)) rgba(150, 134, 220, .4);
+  animation: fall var(--ft) linear infinite; animation-delay: var(--fd);
+}
+
+/* ---------- the portrait box ---------- */
+#box {
+  position: absolute;
+  left: calc(50% - 50 * var(--u)); top: calc(50% - 88.89 * var(--u));
+  width: calc(100 * var(--u)); height: calc(177.78 * var(--u));
+}
+.cloud, .mound, .bump, .spark {
+  position: absolute; display: block;
+  left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u));
+}
+.cloud { z-index: 1; height: calc(var(--w) * .4667 * var(--u)); fill: #fff; opacity: .9; animation: drift var(--t, 16s) ease-in-out infinite alternate; }
+.mound { z-index: 1; height: calc(var(--w) * .6 * var(--u)); fill: var(--cloud); }
+.mound.flip { transform: scaleX(-1); }
+.bump { z-index: 3; height: calc(var(--w) * .55 * var(--u)); }
+.spark { z-index: 6; height: calc(var(--w) * var(--u)); color: #f6d365; animation: twinkle 2.4s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+.spark.at-end { display: none; }
+.started .spark.at-start { display: none; }
+.final .spark.at-end { display: block; }
+
+/* What stands on the snow: far pines and a snowman, then the things that pop up as the lights go on.
+   Each is placed by the middle of its foot, at (--x, --y). */
+.pine, .prop, .deco {
+  position: absolute;
+  left: calc((var(--x) - var(--w) / 2) * var(--u)); top: calc((var(--y) - var(--w) * var(--h)) * var(--u));
+  width: calc(var(--w) * var(--u)); height: calc(var(--w) * var(--h) * var(--u));
+}
+.pine { z-index: 2; --h: 1.4; display: block; }
+.prop { z-index: 3; --h: 1.3462; display: block; }
+.deco { z-index: 3; --h: 1.75; transform: scale(0); transform-origin: 50% 100%; }
+.deco.front { z-index: 5; }                 /* nearer than the penguins' feet */
+.deco.early { transform: none; }            /* a few are already out before the letter is opened */
+.deco.bloom { animation: bloom .75s cubic-bezier(.3, 1.55, .5, 1) both; }
+.deco svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.together .deco.late { animation: bloom .75s .9s cubic-bezier(.3, 1.55, .5, 1) both; }
+
+/* The Christmas tree. Its bulbs and its star are dark until the story lights them, one by one. */
+.tree {
+  position: absolute; z-index: 3; left: 0; top: calc(102 * var(--u)); width: calc(32 * var(--u)); height: calc(49 * var(--u));
+  display: block; overflow: visible;
+}
+.tree .cast { fill: var(--shade); }
+.bulb .glass { fill: #d9d2e8; }
+.bulb.topper .glass { fill: #efe7cf; }
+.bulb .aura { fill: var(--c); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.bulb.bloom .glass { fill: var(--c); }
+.bulb.bloom .aura { animation: lit .45s ease-out both, aura 2.2s .45s ease-in-out infinite; }
+
+/* ---------- the two penguins on the snow ---------- */
+.actor { position: absolute; z-index: 4; left: calc(50 * var(--u)); top: calc(153 * var(--u)); width: 0; height: 0; opacity: 0; }
+.actor .shadow {
+  position: absolute; left: calc(-10.5 * var(--u)); top: calc(-2.5 * var(--u));
+  width: calc(21 * var(--u)); height: calc(4.4 * var(--u)); border-radius: 50%; background: var(--shade);
+}
+.actor .jump { position: absolute; left: calc(-25 * var(--u)); bottom: calc(-3 * var(--u)); width: calc(50 * var(--u)); height: calc(50 * var(--u)); }
+.actor .breath, .actor .body { display: block; width: 100%; height: 100%; transform-origin: 50% 94%; }
+.actor .breath { animation: breathe 2.8s ease-in-out infinite; }
+.actor .body { overflow: visible; pointer-events: none; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; }
+.actor .eyes-open { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.4s infinite; }
+#her .eyes-open { animation-delay: -1.9s; }
+#actor.wave .fl-r { animation: hello 1.7s ease-in-out both; }
+#her.wave .fl-l { animation: hello-l 1.7s ease-in-out both; }
+/* side by side at the ending, under their heart */
+.love {
+  position: absolute; z-index: 4; display: block; overflow: visible; visibility: hidden; color: var(--heart);
+  left: calc(53.5 * var(--u)); top: calc(108 * var(--u)); width: calc(11 * var(--u)); height: calc(10.3 * var(--u));
+  transform-origin: 50% 85%;
+}
+.together .love { visibility: visible; animation: bloom .6s cubic-bezier(.3, 1.55, .5, 1) both, beat 1.5s .7s ease-in-out infinite; }
+.together .actor [data-pen] { animation: sway2 1s ease-in-out infinite; }
+.together #her [data-pen] { animation-delay: .5s; }
+
+/* ---------- words ---------- */
+#intro {
+  position: absolute; z-index: 7; left: calc(6 * var(--u)); right: calc(6 * var(--u)); bottom: calc(141 * var(--u));
+  text-align: center; pointer-events: none; transition: opacity .35s, transform .35s;
+}
+#intro h1 { font: 700 calc(10.4 * var(--u))/1.08 var(--font-display); text-wrap: balance; --r: calc(.5 * var(--u)); }
+#hint {
+  position: absolute; z-index: 7; left: 0; right: 0; top: calc(99 * var(--u)); text-align: center; pointer-events: none;
+  font: 800 calc(4.7 * var(--u))/1.2 var(--font-body); letter-spacing: .02em;
+  animation: nudge 1.8s ease-in-out infinite; transition: opacity .25s;
+}
+.started #intro { opacity: 0; transform: translateY(calc(-3 * var(--u))); }
+.started #hint { opacity: 0; animation: none; }
+
+#caption { position: absolute; z-index: 7; left: calc(6 * var(--u)); right: calc(6 * var(--u)); top: calc(64 * var(--u)); height: 0; pointer-events: none; }
+.reading #caption { top: calc(23 * var(--u)); }      /* under the chapter's name */
+#caption p {
+  position: absolute; left: 0; right: 0; top: 0; text-align: center; text-wrap: balance;
+  font: 600 calc(6.6 * var(--u))/1.18 var(--font-display);
+}
+#caption span { display: inline-block; }
+
+#finale {
+  position: absolute; z-index: 7; left: calc(4 * var(--u)); right: calc(4 * var(--u)); top: calc(14 * var(--u));
+  display: flex; flex-direction: column; align-items: center; gap: calc(1.5 * var(--u));
+  text-align: center; pointer-events: none; visibility: hidden;
+}
+.title { font: 700 calc(12.4 * var(--u))/1.04 var(--font-display); color: #6f3fc6; --r: calc(.62 * var(--u)); --hs: rgba(85, 62, 35, .2); }
+.title .row { display: block; white-space: nowrap; }
+.title .ch { display: inline-block; }
+.dear { display: flex; align-items: center; gap: calc(2 * var(--u)); font: 600 calc(7.6 * var(--u))/1.15 var(--font-display); margin-top: calc(.6 * var(--u)); }
+.dear svg { width: calc(4.6 * var(--u)); height: calc(4.3 * var(--u)); color: var(--heart); flex: none; overflow: visible; }
+.line { font: 800 calc(5.6 * var(--u))/1.3 var(--font-body); white-space: pre-line; text-wrap: balance; max-width: calc(84 * var(--u)); }
+.fact {
+  font: 800 calc(4.1 * var(--u))/1 var(--font-body); padding: calc(1.7 * var(--u)) calc(3.6 * var(--u));
+  background: rgba(255, 255, 255, .86); border: calc(.5 * var(--u)) solid var(--ink); border-radius: 99px; font-variant-numeric: tabular-nums;
+}
+#sign { font: 500 calc(5 * var(--u))/1.2 var(--font-display); max-width: calc(84 * var(--u)); --r: calc(.3 * var(--u)); }
+#sign b { font-weight: 600; font-size: calc(6.2 * var(--u)); }
+
+.final #finale { visibility: visible; }
+.final .ch {
+  animation: drop .58s cubic-bezier(.25, 1.7, .45, 1) both, wave 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 55ms), calc(var(--i) * 110ms + 2s);
+}
+.final .dear { animation: rise .5s 1.3s both; }
+.final .line { animation: rise .5s 1.8s both; }
+.final .fact { animation: rise .5s 2.25s both; }
+.final #sign { animation: rise .5s 2.7s both; }
+.merry { font: 600 calc(5.8 * var(--u))/1.1 var(--font-display); color: #d9485f; }
+.final .merry { animation: rise .5s 1.05s both; }
+
+/* ---------- the envelope ---------- */
+#envelope {
+  position: absolute; z-index: 8; left: calc(20 * var(--u)); top: calc(33 * var(--u));
+  width: calc(60 * var(--u)); height: calc(62.5 * var(--u));
+  padding: 0; border: 0; background: none; cursor: pointer; color: var(--heart);
+  border-radius: calc(4 * var(--u)); animation: bob 3.6s ease-in-out infinite;
+}
+#envelope.open { animation: none; cursor: default; }
+#envelope .layer, #envelope .letter svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+#envelope .flap-shut { transform-origin: 50% 41.6%; }
+#envelope .flap-open { transform-origin: 50% 42.4%; transform: scaleY(0); }
+#envelope .seal { transform-origin: 50% 70.4%; animation: beat 1.5s ease-in-out infinite; }
+#envelope .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.4s infinite; }
+#envelope .eye-happy { display: none; }
+#envelope.happy .eye { display: none; }
+#envelope.happy .eye-happy { display: block; }
+.letter .to {
+  position: absolute; left: 12.5%; width: 75%; top: 49.4%;
+  display: flex; flex-direction: column; align-items: center; gap: calc(.5 * var(--u)); line-height: 1;
+}
+.letter .to small { font: 800 calc(3.2 * var(--u))/1 var(--font-body); color: var(--ink); letter-spacing: .06em; opacity: .8; }
+.letter .to b { font: 600 calc(8 * var(--fit, 1) * var(--u))/1 var(--font-display); color: var(--heart); white-space: nowrap; }
+
+/* ---------- the story: each memory is a page that fills the screen ---------- */
+#story { position: absolute; z-index: 6; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.page { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; display: none; overflow: hidden; }
+.page.on { display: block; }
+.page.arriving { z-index: 1; }          /* the page being turned to opens over the one before it */
+.pbox {
+  position: absolute; left: calc(50% - 50 * var(--u)); top: calc(50% - 88.89 * var(--u));
+  width: calc(100 * var(--u)); height: calc(177.78 * var(--u));
+}
+/* A page's drawing: 1 unit of it is 1 unit of the box, and it may spill past the box to fill a wide screen. */
+.art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.art.front { z-index: 5; }               /* drawn in front of the penguins: the table */
+
+/* The two penguins on a page: their feet stand at --feet (box units from the top), and --size is how big they are. */
+.pal { opacity: 1; top: calc(var(--feet) * var(--u)); }
+.pal[id$="-her"] { z-index: 5; }          /* she stands in front, so her bow always shows */
+#l-her, #l-me { transition: top .34s ease-in; }   /* getting down from the bench */
+.pal .shadow {
+  left: calc(var(--size) * -.21 * var(--u)); top: calc(var(--size) * -.05 * var(--u));
+  width: calc(var(--size) * .42 * var(--u)); height: calc(var(--size) * .088 * var(--u));
+}
+.pal .jump {
+  left: calc(var(--size) * -.5 * var(--u)); bottom: calc(var(--size) * -.06 * var(--u));
+  width: calc(var(--size) * var(--u)); height: calc(var(--size) * var(--u));
+}
+.night .pal .shadow { background: rgba(58,42,140,.26); }
+.page .pen-in { transition: transform .5s cubic-bezier(.3,1.4,.5,1); }
+.shut .eyes-open { display: none; }      /* happy, closed eyes */
+.shut .eyes-shut { display: inline; }
+
+/* the chapter's name, the words on a dark page, a speech bubble, and the ? and ! that pop up beside a head */
+#chap {
+  position: absolute; z-index: 7; left: 0; right: 0; top: calc(15.4 * var(--u)); margin: 0;
+  text-align: center; font: 700 calc(3.3 * var(--u))/1 var(--font-display); letter-spacing: .16em; text-transform: uppercase;
+  color: #6f3fc6; --r: calc(.32 * var(--u)); opacity: 0; transition: opacity .45s; pointer-events: none;
+}
+#chap.on { opacity: 1; }
+.dark #caption p, .dark #chap { color: #fff; --hc: #3b2f8f; }
+#bubble {
+  position: absolute; z-index: 7; left: calc(var(--bx, 10) * var(--u)); bottom: calc((177.78 - var(--by, 100)) * var(--u));
+  width: calc(var(--bw, 60) * var(--u)); margin: 0; box-sizing: border-box;
+  padding: calc(2.8 * var(--u)) calc(3.2 * var(--u)) calc(3.1 * var(--u));
+  border: calc(.55 * var(--u)) solid var(--ink); border-radius: calc(6 * var(--u)); background: #fff; color: var(--ink);
+  text-align: center; text-wrap: balance; font: 600 calc(5.3 * var(--u))/1.2 var(--font-display);
+  opacity: 0; transform-origin: calc(var(--bt, 30) * var(--u)) calc(100% + 3 * var(--u)); pointer-events: none;
+}
+#bubble::after {      /* its tail, pointing down at whoever is talking */
+  content: ""; position: absolute; left: calc((var(--bt, 30) - 2.8) * var(--u)); bottom: calc(-2.6 * var(--u));
+  width: calc(4 * var(--u)); height: calc(4 * var(--u)); background: #fff;
+  border: solid var(--ink); border-width: 0 calc(.55 * var(--u)) calc(.55 * var(--u)) 0; transform: rotate(45deg);
+}
+.mark {
+  position: absolute; left: 0; top: 0; font: 700 calc(13 * var(--u))/1 var(--font-display);
+  color: #7f48d2; --r: calc(.5 * var(--u));
+}
+
+/* the last chapter's props, on the snow: the pebble, and the mirror she taps */
+#pebble {
+  position: absolute; z-index: 5; left: calc(55.2 * var(--u)); top: calc(148 * var(--u));
+  width: calc(7.6 * var(--u)); height: calc(7.1 * var(--u)); color: #b9b1d2; opacity: 0; overflow: visible; pointer-events: none;
+}
+#look {
+  position: absolute; z-index: 7; left: calc(28 * var(--u)); top: calc(48 * var(--u));
+  width: calc(44 * var(--u)); height: calc(56 * var(--u)); padding: 0; border: 0; background: none;
+  opacity: 0; transform: scale(.2) rotate(-8deg); pointer-events: none; cursor: pointer;
+  transition: opacity .35s, transform .6s cubic-bezier(.3,1.5,.5,1); -webkit-tap-highlight-color: transparent;
+}
+#look svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#look.on { opacity: 1; transform: none; }
+#look.ask { pointer-events: auto; }
+#look.ask svg { animation: ask 1.3s ease-in-out infinite; }
+#look:focus-visible { outline: calc(.6 * var(--u)) solid var(--heart); outline-offset: calc(.6 * var(--u)); border-radius: 50%; }
+.m-ask { opacity: 0; transition: opacity .4s; }
+#look.ask .m-ask { opacity: 1; }
+#look .q { font: 700 20px var(--font-display); fill: #9462de; stroke: none; text-anchor: middle; }
+#look .tap { font: 700 4.3px var(--font-display); fill: #6f3fc6; stroke: #fff; stroke-width: 1.2px; paint-order: stroke; text-anchor: middle; }
+
+/* What every drawing shares: the brown line, and the two penguins. */
+.art, #look svg { stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+.nol { stroke: none; }
+.pen-in { stroke-width: var(--sw, 2.4); }
+.pen-in, .dish, .nt { transform-box: fill-box; transform-origin: 50% 100%; }
+.pen-coat, .fl path { fill: var(--coat); }
+.pen-tum { fill: #fffaf2; stroke: none; }
+.pen-feet ellipse, .pen-beak { fill: #f7a94a; }
+.pen-blush { fill: #f6a9b4; stroke: none; }
+.pen-in .eye { fill: #2e2030; stroke: none; }
+.eyes-shut, .tuft { fill: none; }
+.eyes-shut { display: none; }
+.bow path, .bow circle { fill: var(--lilac); }
+.scarf path, .scarf ellipse { fill: #f1cf64; }
+.hat-cone { fill: var(--hat, #e5565b); }
+.hat-fur { fill: #fffdf8; }
+/* each flipper turns around its shoulder */
+.fl-l { transform-box: fill-box; transform-origin: 85.5% 17.5%; }
+.fl-r { transform-box: fill-box; transform-origin: 14.5% 17.5%; }
+
+/* the mirror */
+.m-frame { fill: var(--lilac); }
+.m-glass { fill: #e2f1ff; }
+.m-shine { fill: none; stroke: #fff; stroke-width: 1.7; }
+.m-heart { fill: #f29aa8; }
+.m-me { opacity: 0; transition: opacity .8s; }      /* who the mirror shows, once someone looks */
+.seen .m-me { opacity: 1; }
+
+/* what the pages share: little four-point stars that blink */
+.star { fill: #fff6cf; stroke: none; animation: blinky 2.6s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+
+/* chapter 1: the mirror */
+#pg-mirror { background: linear-gradient(180deg, #ece2fb 0%, #f6e6f5 55%, #fde9f0 100%); }
+#pg-mirror .star { fill: #f6d365; }
+#wall { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0) rotate(-10deg); opacity: 0; transition: transform .6s cubic-bezier(.3,1.5,.5,1), opacity .3s; }
+.hung #wall { transform: none; opacity: 1; }
+
+/* chapter 3: the beach; it opens at sunset, and night comes while they sit there */
+#pg-beach { background: linear-gradient(180deg, #33298a 0%, #4b3fa9 calc(50% - 34 * var(--u)), #9f92ec calc(50% + 9 * var(--u))); }
+.glint { transform-box: fill-box; transform-origin: 50% 50%; animation: shimmer 2.6s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+.wavelet { animation: lap 3.4s ease-in-out infinite alternate; animation-delay: var(--sd, 0s); }
+#shoot { opacity: 0; }
+.snug #shoot { animation: shoot 1.5s .5s ease-in both; }
+.kiss #b-her .pen-in { transform: rotate(9deg); }
+.kiss #b-me .pen-in { transform: rotate(-9deg); }
+.snug #b-her .pen-in { transform: rotate(5deg); }
+.snug #b-me .pen-in { transform: rotate(-5deg); }
+.b-dusk, .b-warm, .b-sunpath { transition: opacity 3.2s ease-in-out; }
+.b-warm { opacity: .3; }
+.late .b-dusk, .late .b-warm, .late .b-sunpath { opacity: 0; }
+.b-sun { transition: transform 3.2s ease-in, opacity .7s 2.5s; }
+.late .b-sun { transform: translateY(30px); opacity: 0; }
+.b-moon { transform: translateY(40px); opacity: 0; transition: transform 3s 1s cubic-bezier(.2,.7,.3,1), opacity 1.2s 1s; }
+.late .b-moon { transform: none; opacity: 1; }
+.b-stars, .b-glints { opacity: 0; transition: opacity 2.4s 1.4s; }
+.late .b-stars { opacity: 1; }
+.late .b-glints { opacity: .85; }
+.b-log { opacity: 0; transition: opacity 1.3s 1.9s; }      /* no log at sunset: it is there the next time */
+.late .b-log { opacity: 1; }
+#b-her, #b-me { transition: opacity .6s ease; }
+.away #b-her, .away #b-me { opacity: 0; }                  /* while time goes by */
+
+/* chapter 4: the concert */
+#pg-concert { background: linear-gradient(180deg, #2a2274 0%, #43379f 45%, #6a5bcc 100%); }
+.beam { stroke: none; animation: beam 3.2s ease-in-out infinite alternate; animation-delay: var(--sd, 0s); }
+.nt { fill: #fff; stroke: none; opacity: 0; animation: note 3s ease-out infinite; animation-delay: var(--sd, 0s); }
+.live .pen-in { animation: groove .9s ease-in-out infinite alternate; }
+.live #c-me .pen-in { animation-delay: -.45s; }
+.cheer .fl-l { transform: rotate(64deg); animation: cheer-l .5s ease-in-out infinite alternate; }
+.cheer .fl-r { transform: rotate(-64deg); animation: cheer-r .5s ease-in-out infinite alternate; }
+
+/* chapter 5: restaurants; each dish comes with another wall colour, as if it were another place */
+#pg-dinner { background-color: #ffe2ec; background-image: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 60%); transition: background-color .6s; }
+#pg-dinner.d2 { background-color: #d9f2e6; }
+#pg-dinner.d3 { background-color: #ffe8c6; }
+#pg-dinner.d4 { background-color: #e9defb; }
+.lamp { animation: lamp 2.2s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+.dish { transform: scale(0); opacity: 0; transition: transform .22s ease-in, opacity .2s; }
+.dish.in { transform: none; opacity: 1; transition: transform .5s .2s cubic-bezier(.3,1.6,.5,1), opacity .15s .2s; }
+.yum #d-her .pen-in { transform: rotate(6deg); }
+.yum #d-me .pen-in { transform: rotate(-6deg); }
+
+/* chapter 2: the letter. First a bench outdoors; then another place, and a plate of chicken */
+#pg-letter { background-color: #e2efff; background-image: linear-gradient(180deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.6) 76%); transition: background-color .6s; }
+#pg-letter.eat { background-color: #ffe9c4; }
+#pg-letter .star { fill: #f7b4cf; }
+.l-floor { fill: #cfeccd; transition: fill .6s; }
+.eat .l-floor { fill: #f8dcb6; }
+.l-out { transition: opacity .45s; }
+.eat .l-out { opacity: 0; }
+#sheet { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0) rotate(-16deg); opacity: 0; transition: transform .55s cubic-bezier(.3,1.5,.5,1), opacity .25s; }
+.read #sheet { transform: rotate(-4deg); opacity: 1; }
+.eat #sheet { transform: scale(0) rotate(-16deg); opacity: 0; }
+.yes #sheet { transform: rotate(-4deg) scale(1.14); opacity: 1; }
+.l-lines { transition: opacity .3s; }
+.yes .l-lines { opacity: 0; }
+.l-yes { font: 700 13px var(--font-display); fill: var(--heart); stroke: none; text-anchor: middle; letter-spacing: 1px; text-rendering: geometricPrecision; opacity: 0; transition: opacity .3s; }
+.yes .l-yes { opacity: 1; }
+.l-env { transition: transform .75s ease-in-out, opacity .3s; }
+.gave .l-env { transform: translateX(34px); }
+.gave .l-arc { animation: arc .75s ease-in-out; }
+.read .l-env { opacity: 0; }
+.l-table { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); opacity: 0; transition: transform .25s ease-in, opacity .2s; }
+.eat .l-table { transform: none; opacity: 1; transition: transform .5s .25s cubic-bezier(.3,1.6,.5,1), opacity .15s .25s; }
+
+/* chapter 6: the movies */
+#pg-movies { background: linear-gradient(180deg, #1d174f 0%, #2c2473 60%, #372d84 100%); }
+.f-glow { opacity: .16; animation: flick 2.3s ease-in-out infinite; }
+.f-hero { animation: fly 4.6s linear infinite; }
+.cozy #f-her .pen-in, .cozy #v-her .pen-in, .cozy #s-her .pen-in { transform: rotate(6deg); }
+.cozy #f-me .pen-in, .cozy #v-me .pen-in, .cozy #s-me .pen-in { transform: rotate(-6deg); }
+
+/* chapter 7: the trips; each place fades into the next */
+#pg-trips { background: #d8edff; }
+.set { opacity: 0; transition: opacity .55s; }
+.v1 .s1, .v2 .s2, .v3 .s3 { opacity: 1; }
+.t-ship { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 2.8s ease-in-out infinite alternate; }
+.fw { transform-box: fill-box; transform-origin: 50% 50%; animation: boom 1.9s ease-out infinite; animation-delay: var(--sd, 0s); }
+
+/* 8 · the family: a living room, the little ones, and the picture on the wall that everybody ends up in */
+#pg-family { background: #ffefdc; }
+.pal[id^="s-k"] { z-index: 6; opacity: 0; transition: opacity .3s; }      /* they stand in front, and wait out of sight */
+.pal[id^="s-k"].in { opacity: 1; }
+#s-k3 .shadow { opacity: 0; }                 /* no shadow up on a head */
+#s-k3.walk .shadow { opacity: 1; }
+.s-photo { opacity: 0; transition: opacity .5s; }
+.snap .s-photo { opacity: 1; }
+.s-flash { position: absolute; z-index: 8; left: -300%; right: -300%; top: -300%; bottom: -300%; background: #fff; opacity: 0; pointer-events: none; }
+
+/* ---------- hearts and dust ---------- */
+#fx { position: absolute; z-index: 7; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+/* overflow: visible, here and on the two hearts beside the name: the outline reaches the edge of the heart's
+   box, and on a screen with few pixels the box's edge would shave it. */
+.heart { position: absolute; left: 0; top: 0; display: block; width: calc(var(--s) * var(--u)); height: calc(var(--s) * .9375 * var(--u)); will-change: transform, opacity; overflow: visible; }
+.puff { position: absolute; left: 0; top: 0; width: calc(5 * var(--u)); height: calc(3 * var(--u)); border-radius: 50%; background: #fff; box-shadow: 0 0 0 calc(.3 * var(--u)) rgba(160, 146, 222, .55); }
+
+/* ---------- buttons ---------- */
+#sound {
+  position: absolute; z-index: 9; top: max(calc(3 * var(--u)), 10px); right: max(calc(3 * var(--u)), 10px);
+  width: max(calc(11 * var(--u)), 44px); height: max(calc(11 * var(--u)), 44px); padding: 0;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(255, 255, 255, .8); border: calc(.5 * var(--u)) solid var(--ink); border-radius: 50%;
+}
+#sound svg { width: 58%; height: 58%; display: block; }
+#sound .muted { display: none; }
+#sound[aria-pressed="false"] .waves { display: none; }
+#sound[aria-pressed="false"] .muted { display: block; }
+#bar {
+  position: absolute; z-index: 9; left: 0; right: 0; bottom: calc(max(calc(4 * var(--u)), 14px) + env(safe-area-inset-bottom, 0px));
+  display: flex; justify-content: center; pointer-events: none; visibility: hidden;
+}
+.final #bar { visibility: visible; }
+@media (orientation: landscape) and (max-height: 540px) {
+  #bar { justify-content: flex-end; right: calc(16px + env(safe-area-inset-right, 0px)); }
+}
+#again {
+  pointer-events: auto; cursor: pointer; min-height: 44px;
+  display: inline-flex; align-items: center; gap: calc(1.8 * var(--u));
+  font: 800 calc(4.3 * var(--u))/1 var(--font-body); color: var(--ink);
+  padding: calc(2.5 * var(--u)) calc(5 * var(--u));
+  background: rgba(255, 255, 255, .9); border: calc(.55 * var(--u)) solid var(--ink); border-radius: 99px;
+  box-shadow: 0 calc(.8 * var(--u)) 0 rgba(85, 62, 35, .28);
+}
+#again svg { width: calc(4.6 * var(--u)); height: calc(4.6 * var(--u)); display: block; }
+.final #again { animation: rise .5s 3.8s both; }
+
+/* ---------- motion ---------- */
+@keyframes drift { from { transform: translateX(calc(-3.5 * var(--u))); } to { transform: translateX(calc(3.5 * var(--u))); } }
+@keyframes twinkle { 0%, 100% { transform: scale(.55) rotate(0deg); opacity: .35; } 50% { transform: scale(1) rotate(20deg); opacity: 1; } }
+@keyframes bob { 0%, 100% { transform: translateY(calc(-1.2 * var(--u))) rotate(-2deg); } 50% { transform: translateY(calc(1.2 * var(--u))) rotate(2deg); } }
+@keyframes beat { 0%, 40%, 100% { transform: scale(1); } 12% { transform: scale(1.17); } 24% { transform: scale(1); } 32% { transform: scale(1.1); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes nudge { 0%, 100% { opacity: .6; transform: translateY(0); } 50% { opacity: 1; transform: translateY(calc(-.6 * var(--u))); } }
+@keyframes bloom { from { transform: scale(0) rotate(-10deg); } to { transform: scale(1) rotate(0deg); } }
+@keyframes tuck { from { transform: scale(1); } to { transform: scale(0); } }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1) rotate(-.6deg); } 50% { transform: scale(.992, 1.014) rotate(.6deg); } }
+@keyframes drop { from { opacity: 0; transform: translateY(calc(-6 * var(--u))) scale(.2) rotate(-16deg); } to { opacity: 1; transform: none; } }
+@keyframes wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-.9 * var(--u))); } }
+@keyframes rise { from { opacity: 0; transform: translateY(calc(2.4 * var(--u))); } to { opacity: 1; transform: none; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4.2px); } }
+@keyframes glow { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes blinky { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes shimmer { 0%, 100% { transform: scaleX(.5); opacity: .35; } 50% { transform: scaleX(1); opacity: 1; } }
+@keyframes lap { from { transform: translateX(-1.6px); } to { transform: translateX(1.6px); } }
+@keyframes shoot { 0% { transform: translate(8px, 50px); opacity: 0; } 15%, 75% { opacity: 1; } 100% { transform: translate(48px, 72px); opacity: 0; } }
+@keyframes beam { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes groove { from { transform: rotate(-4.5deg); } to { transform: rotate(4.5deg); } }
+@keyframes cheer-l { from { transform: rotate(48deg); } to { transform: rotate(80deg); } }
+@keyframes cheer-r { from { transform: rotate(-48deg); } to { transform: rotate(-80deg); } }
+@keyframes note { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-14px) scale(1); opacity: 0; } }
+@keyframes lamp { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes ask { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes arc { 50% { transform: translateY(-9px); } }
+@keyframes fly { from { transform: translate(-46px, 20px); } to { transform: translate(46px, -20px); } }
+@keyframes flick { 0%, 100% { opacity: .14; } 28% { opacity: .26; } 52% { opacity: .17; } 78% { opacity: .3; } }
+@keyframes bob { from { transform: translateY(-.7px) rotate(-.6deg); } to { transform: translateY(.7px) rotate(.6deg); } }
+@keyframes boom { 0% { transform: scale(.1); opacity: 0; } 18% { opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(calc(var(--sway) * var(--u)), calc(var(--sh, 100vh) * .53), 0); }
+  100% { transform: translate3d(0, calc(var(--sh, 100vh) * 1.06), 0); }
+}
+@keyframes lit { 0% { opacity: 0; transform: scale(.3); } 55% { opacity: .75; transform: scale(1.5); } 100% { opacity: .46; transform: scale(1); } }
+@keyframes aura { 0%, 100% { opacity: .46; } 50% { opacity: .2; } }
+@keyframes hello { 0%, 100% { transform: rotate(0deg); } 14%, 42%, 70% { transform: rotate(-86deg); } 28%, 56% { transform: rotate(-48deg); } }
+@keyframes hello-l { 0%, 100% { transform: rotate(0deg); } 14%, 42%, 70% { transform: rotate(86deg); } 28%, 56% { transform: rotate(48deg); } }
+@keyframes sway2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .glint, .wavelet, .beam, .nt, .lamp, .page .pen-in, .page .fl, #look.ask svg, .snug #shoot, .f-hero, .f-glow, .t-ship, .fw, .gave .l-arc { animation: none !important; }
+  .nt { opacity: .85; }
+  #look, #wall { transition: opacity .4s; }
+  .cloud, .spark, #envelope, #envelope .seal, #hint, .actor .breath, .actor .eyes-open, .lights svg { animation: none; }
+  #snow i { animation: none; top: var(--fy); }
+  .bulb.bloom .aura { animation: none; opacity: .4; }
+  .deco.bloom { animation: appear .5s both; transform: none; }
+  .together .deco.late { animation: appear .5s .6s both; transform: none; }
+  .together .love { animation: appear .5s .3s both; }
+  .together .actor [data-pen], .actor.wave .fl { animation: none; }
+  .final .ch { animation: appear .6s both; animation-delay: 0s; }
+  .final .dear, .final .line, .final .fact, .final #sign, .final #again, .final .merry { animation-name: appear; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cloud" viewBox="0 0 120 56">
+      <path d="M22 50 C8 50 3 37 13 31 C10 17 29 9 40 19 C46 3 73 1 81 17 C95 9 112 21 106 35 C118 38 116 50 103 50 Z"/>
+    </symbol>
+    <symbol id="mound" viewBox="0 0 200 120">
+      <path d="M0 120 L0 80 C-4 58 20 46 36 58 C36 30 72 20 88 44 C98 18 138 16 148 46 C168 36 192 54 184 76 C198 80 204 104 196 120 Z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 32 30">
+      <path d="M16 28 C6 20 1.5 14.5 1.5 9 C1.5 4.5 5 1.5 9 1.5 C12 1.5 14.6 3.2 16 6 C17.4 3.2 20 1.5 23 1.5 C27 1.5 30.5 4.5 30.5 9 C30.5 14.5 26 20 16 28 Z"
+        fill="currentColor" stroke="#553e23" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="9.6" cy="8.6" rx="2.7" ry="1.8" fill="#fff" opacity=".7" transform="rotate(-35 9.6 8.6)"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="M12 1.5 C12.8 7.6 16.4 11.2 22.5 12 C16.4 12.8 12.8 16.4 12 22.5 C11.2 16.4 7.6 12.8 1.5 12 C7.6 11.2 11.2 7.6 12 1.5 Z"
+        fill="currentColor" stroke="#553e23" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="bump" viewBox="0 0 22 12">
+      <path d="M2 10 Q11 0 20 10" fill="none" stroke="#cfc6ee" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="gift" viewBox="0 0 40 70">
+      <ellipse cx="20" cy="67" rx="17" ry="2.6" style="fill:var(--shade)"/>
+      <g stroke="#553e23" stroke-linejoin="round">
+        <rect x="5" y="42" width="30" height="25" rx="2.5" style="fill:var(--box, #b48cf0)" stroke-width="2.4"/>
+        <rect x="16.5" y="42" width="7" height="25" style="fill:var(--rib, #fff4c4)" stroke-width="1.8"/>
+        <rect x="2.5" y="35" width="35" height="9" rx="2.5" style="fill:var(--box, #b48cf0)" stroke-width="2.4"/>
+        <rect x="16.5" y="35" width="7" height="9" style="fill:var(--rib, #fff4c4)" stroke-width="1.8"/>
+        <path d="M20 35 C14 25 4 26 6.5 32.5 C8 36 15 36 20 35 Z M20 35 C26 25 36 26 33.5 32.5 C32 36 25 36 20 35 Z" style="fill:var(--rib, #fff4c4)" stroke-width="2.2"/>
+        <circle cx="20" cy="34.6" r="3" style="fill:var(--rib, #fff4c4)" stroke-width="2"/>
+      </g>
+    </symbol>
+    <symbol id="cane" viewBox="0 0 40 70">
+      <ellipse cx="17" cy="67" rx="9" ry="2.2" style="fill:var(--shade)"/>
+      <g fill="none">
+        <path d="M16 65 L16 30 C16 16 33 16 33 30 L33 33" stroke="#553e23" stroke-width="11.6" stroke-linecap="round"/>
+        <path d="M16 65 L16 30 C16 16 33 16 33 30 L33 33" stroke="#fff" stroke-width="7.2" stroke-linecap="round"/>
+        <path d="M16 65 L16 30 C16 16 33 16 33 30 L33 33" stroke="#e5565b" stroke-width="7.2" stroke-dasharray="5.5 7" stroke-dashoffset="2"/>
+      </g>
+    </symbol>
+    <symbol id="poin" viewBox="0 0 40 70">
+      <ellipse cx="20" cy="67" rx="12" ry="2.2" style="fill:var(--shade)"/>
+      <g transform="translate(20 51)" stroke="#553e23" stroke-width="2" stroke-linejoin="round">
+        <g fill="#4c9a68"><path d="M0 0 C-5 -5.4 -4.6 -12.4 0 -17 C4.6 -12.4 5 -5.4 0 0 Z" transform="rotate(30)"/><path d="M0 0 C-5 -5.4 -4.6 -12.4 0 -17 C4.6 -12.4 5 -5.4 0 0 Z" transform="rotate(150)"/><path d="M0 0 C-5 -5.4 -4.6 -12.4 0 -17 C4.6 -12.4 5 -5.4 0 0 Z" transform="rotate(270)"/></g>
+        <g fill="#e5565b"><path d="M0 0 C-4.4 -4.6 -4 -10.6 0 -14.5 C4 -10.6 4.4 -4.6 0 0 Z" transform="rotate(0)"/><path d="M0 0 C-4.4 -4.6 -4 -10.6 0 -14.5 C4 -10.6 4.4 -4.6 0 0 Z" transform="rotate(60)"/><path d="M0 0 C-4.4 -4.6 -4 -10.6 0 -14.5 C4 -10.6 4.4 -4.6 0 0 Z" transform="rotate(120)"/><path d="M0 0 C-4.4 -4.6 -4 -10.6 0 -14.5 C4 -10.6 4.4 -4.6 0 0 Z" transform="rotate(180)"/><path d="M0 0 C-4.4 -4.6 -4 -10.6 0 -14.5 C4 -10.6 4.4 -4.6 0 0 Z" transform="rotate(240)"/><path d="M0 0 C-4.4 -4.6 -4 -10.6 0 -14.5 C4 -10.6 4.4 -4.6 0 0 Z" transform="rotate(300)"/></g>
+        <circle r="3" fill="#ffd35c"/>
+      </g>
+    </symbol>
+    <symbol id="holly" viewBox="0 0 40 70">
+      <ellipse cx="20" cy="67" rx="12" ry="2.2" style="fill:var(--shade)"/>
+      <g stroke="#553e23" stroke-width="2" stroke-linejoin="round">
+        <g transform="translate(20 63)" fill="#4c9a68"><path d="M0 0 Q-1 -4 -6 -4.5 Q-3.5 -7.5 -7.5 -11.5 Q-3.5 -12.5 -5 -17.5 Q-1.5 -17 0 -23 Q1.5 -17 5 -17.5 Q3.5 -12.5 7.5 -11.5 Q3.5 -7.5 6 -4.5 Q1 -4 0 0 Z" transform="rotate(-52)"/><path d="M0 0 Q-1 -4 -6 -4.5 Q-3.5 -7.5 -7.5 -11.5 Q-3.5 -12.5 -5 -17.5 Q-1.5 -17 0 -23 Q1.5 -17 5 -17.5 Q3.5 -12.5 7.5 -11.5 Q3.5 -7.5 6 -4.5 Q1 -4 0 0 Z" transform="rotate(52)"/></g>
+        <g fill="#e5565b"><circle cx="16.4" cy="60.4" r="3.7"/><circle cx="23.6" cy="60.4" r="3.7"/><circle cx="20" cy="55.6" r="3.7"/></g>
+      </g>
+    </symbol>
+    <symbol id="pine" viewBox="0 0 40 56">
+      <rect x="17" y="45" width="6" height="10" rx="1.5" fill="#a9825e" stroke="#553e23" stroke-width="1.6"/>
+      <g stroke="#34735a" stroke-width="1.8" stroke-linejoin="round">
+        <path fill="#4f9a74" d="M20 22 C17 30 9 39 3 44 C1 46.5 3 49.5 6.5 49 C11 48.3 15.5 48 20 48 C24.5 48 29 48.3 33.5 49 C37 49.5 39 46.5 37 44 C31 39 23 30 20 22 Z"/>
+        <path fill="#fff" stroke="none" d="M11.5 33 L28.5 33 L28.5 38.2 C26.8 39.6 25.6 37.4 24 38.8 C22.6 39.9 21.2 39.6 20 38.6 C18.8 39.6 17.4 39.9 16 38.8 C14.4 37.4 13.2 39.6 11.5 38.2 Z"/>
+        <path fill="#59a67d" d="M20 11 C17.5 18 11.5 26 7 30 C5 32.2 6.8 35 10 34.6 C13.4 34.1 16.7 33.8 20 33.8 C23.3 33.8 26.6 34.1 30 34.6 C33.2 35 35 32.2 33 30 C28.5 26 22.5 18 20 11 Z"/>
+        <path fill="#fff" stroke="none" d="M14 20 L26 20 L26 24.6 C24.6 25.6 23.4 24 22 25 C20.8 25.8 19.2 25.8 18 25 C16.6 24 15.4 25.6 14 24.6 Z"/>
+        <path fill="#64b287" d="M20 2 C18.2 7.5 14 13.5 10.5 17 C8.8 19 10.4 21.6 13.2 21.2 C15.5 20.9 17.7 20.7 20 20.7 C22.3 20.7 24.5 20.9 26.8 21.2 C29.6 21.6 31.2 19 29.5 17 C26 13.5 21.8 7.5 20 2 Z"/>
+        <path fill="#fff" stroke="none" d="M20 4.6 C18.9 8 16.9 11 14.9 13.4 C16.2 14.6 17.4 13 18.6 13.9 C19.5 14.6 20.5 14.6 21.4 13.9 C22.6 13 23.8 14.6 25.1 13.4 C23.1 11 21.1 8 20 4.6 Z"/>
+      </g>
+    </symbol>
+    <symbol id="snowman" viewBox="0 0 52 70">
+      <ellipse cx="26" cy="65.5" rx="19" ry="3.6" style="fill:var(--shade)"/>
+      <g stroke="#553e23" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M10 40 L2 33 M4.5 35.4 L3.6 30.6 M42 40 L50 33 M47.5 35.4 L48.4 30.6" fill="none" stroke-width="2"/>
+        <circle cx="26" cy="47" r="17" fill="#fff" stroke-width="2.2"/>
+        <circle cx="26" cy="23" r="12.5" fill="#fff" stroke-width="2.2"/>
+        <path d="M31 37.6 L34.6 46.6 L29.4 47.4 L27.6 38.6 Z" fill="#9462de" stroke-width="2"/>
+        <path d="M14.6 31.4 C21 35.6 31 35.6 37.4 31.4 L38.4 35.6 C31.6 40 20.4 40 13.6 35.6 Z" fill="#9462de" stroke-width="2"/>
+        <path d="M26 23.6 L34.6 25.6 L26 27.2 Z" fill="#f7a94a" stroke-width="1.4"/>
+        <path d="M17.6 11.4 L18.8 2.6 C18.9 1.6 19.8 1 20.8 1 L31.2 1 C32.2 1 33.1 1.6 33.2 2.6 L34.4 11.4 Z" fill="#5a4a7c" stroke-width="2"/>
+        <path d="M13.4 12 L38.6 12" fill="none" stroke-width="4.6"/>
+      </g>
+      <path d="M13.4 12 L38.6 12" fill="none" stroke="#5a4a7c" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.3 8.2 L33.7 8.2" fill="none" stroke="#e5565b" stroke-width="2.4"/>
+      <g fill="#553e23"><circle cx="21.4" cy="20.6" r="1.7"/><circle cx="30.6" cy="20.6" r="1.7"/><circle cx="26" cy="45" r="1.5"/><circle cx="26" cy="52" r="1.5"/></g>
+      <g fill="#f6a9b4"><ellipse cx="18.4" cy="25.6" rx="2.4" ry="1.5"/><ellipse cx="34" cy="27.4" rx="2" ry="1.3"/></g>
+    </symbol>
+    <symbol id="bush" viewBox="0 0 200 100">
+      <path d="M-4 104 L-4 32 C6 8 40 6 48 28 C62 14 92 22 92 44 C112 38 132 50 130 68 C150 64 168 78 164 92 C180 90 194 95 204 104 Z"
+        fill="#4f9a6c" stroke="#3c7d57" stroke-width="3" stroke-linejoin="round"/>
+      <g fill="#fff" stroke="#b7ace6" stroke-width="2" stroke-linejoin="round">
+        <path d="M2 24 C6 6 40 2 47 24 C48 30 42 32 39 28 C36 34 28 34 25 29 C22 35 13 35 11 29 C8 33 1 31 2 24 Z"/>
+        <path d="M53 34 C58 16 88 16 91 38 C92 44 86 45 84 41 C81 47 73 46 71 41 C68 46 60 46 58 41 C55 44 51 40 53 34 Z"/>
+        <path d="M96 56 C102 40 126 42 129 60 C130 66 124 67 122 63 C119 68 112 68 110 63 C107 67 100 67 98 62 C95 62 94 60 96 56 Z"/>
+        <path d="M136 80 C142 68 160 68 163 84 C164 89 158 90 156 86 C153 90 147 90 145 86 C142 89 134 86 136 80 Z"/>
+      </g>
+      <g fill="#e5565b" stroke="#553e23" stroke-width="1.6">
+        <circle cx="29" cy="53" r="4.2"/><circle cx="37" cy="57" r="4.2"/><circle cx="28" cy="61" r="4.2"/>
+        <circle cx="77" cy="66" r="4.2"/><circle cx="85" cy="70" r="4.2"/><circle cx="56" cy="84" r="4.2"/><circle cx="64" cy="88" r="4.2"/>
+        <circle cx="117" cy="84" r="4.2"/><circle cx="125" cy="88" r="4.2"/>
+      </g>
+    </symbol>
+    <!-- the string of lights: one scallop of wire with its four bulbs, and the glow of every other bulb -->
+    <g id="bl">
+      <rect x="-2" y="-1.6" width="4" height="3.6" rx="1" fill="#3f7f5e"/>
+      <path d="M-4.6 2 C-7 6.5 -6 14 0 16 C6 14 7 6.5 4.6 2 Z" fill="currentColor" stroke="#553e23" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M-2.6 5.6 C-3.6 7.6 -3.6 9.8 -2.8 11.4" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g id="lw">
+      <path d="M0 6 Q50 30 100 6" fill="none" stroke="#3f7f5e" stroke-width="1.8"/>
+      <use href="#bl" x="12.5" y="11.25" color="#ffd35c"/><use href="#bl" x="37.5" y="17.25" color="#ff9db5"/>
+      <use href="#bl" x="62.5" y="17.25" color="#fff6d6"/><use href="#bl" x="87.5" y="11.25" color="#9be8cf"/>
+    </g>
+    <g id="la"><circle cx="12.5" cy="20.2" r="10.5" fill="#ffd35c" opacity=".42"/><circle cx="62.5" cy="26.2" r="10.5" fill="#fff6d6" opacity=".5"/></g>
+    <g id="lb"><circle cx="37.5" cy="26.2" r="10.5" fill="#ff9db5" opacity=".42"/><circle cx="87.5" cy="20.2" r="10.5" fill="#9be8cf" opacity=".42"/></g>
+  </defs>
+</svg>
+
+<main id="scene">
+  <svg class="hills" viewBox="0 0 250 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="back" d="M0 22 C24 13 50 17 72 34 C86 45 96 53 106 60 L0 60 Z"/>
+    <path class="back" d="M250 27 C226 19 201 24 180 39 C167 48 157 55 148 61 L250 61 Z"/>
+    <path class="edge" d="M0 22 C24 13 50 17 72 34 C86 45 96 53 106 60"/>
+    <path class="edge" d="M250 27 C226 19 201 24 180 39 C167 48 157 55 148 61"/>
+    <path class="front" d="M0 60 C36 45 82 38 125 38 C168 38 214 45 250 60 L250 100 L0 100 Z"/>
+    <path class="edge" d="M0 60 C36 45 82 38 125 38 C168 38 214 45 250 60"/>
+  </svg>
+  <div class="ground" aria-hidden="true"></div>
+
+  <div id="box">
+    <!-- sky: the far ones only show on screens wider than a phone -->
+    <svg class="mound" style="--x:-110;--y:86;--w:72" viewBox="0 0 200 120" aria-hidden="true"><use href="#mound"/></svg>
+    <svg class="mound" style="--x:-30;--y:79;--w:72" viewBox="0 0 200 120" aria-hidden="true"><use href="#mound"/></svg>
+    <svg class="mound flip" style="--x:58;--y:81;--w:72" viewBox="0 0 200 120" aria-hidden="true"><use href="#mound"/></svg>
+    <svg class="mound flip" style="--x:140;--y:87;--w:72" viewBox="0 0 200 120" aria-hidden="true"><use href="#mound"/></svg>
+    <svg class="cloud" style="--x:-88;--y:58;--w:22;--t:21s" viewBox="0 0 120 56" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="cloud" style="--x:-56;--y:28;--w:30;--t:17s" viewBox="0 0 120 56" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="cloud" style="--x:7;--y:15;--w:26;--t:15s" viewBox="0 0 120 56" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="cloud" style="--x:66;--y:9;--w:28;--t:19s" viewBox="0 0 120 56" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="cloud" style="--x:83;--y:40;--w:16;--t:13s" viewBox="0 0 120 56" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="cloud" style="--x:134;--y:24;--w:30;--t:18s" viewBox="0 0 120 56" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="cloud" style="--x:168;--y:56;--w:24;--t:22s" viewBox="0 0 120 56" aria-hidden="true"><use href="#cloud"/></svg>
+
+    <svg class="spark at-start" style="--x:12;--y:50;--w:5.4" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-start" style="--x:84;--y:57;--w:4.4;--sd:-.8s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-start" style="--x:79;--y:95;--w:3.6;--sd:-1.5s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-start" style="--x:15;--y:90;--w:4;--sd:-.4s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-end" style="--x:5;--y:11;--w:5" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-end" style="--x:90;--y:22;--w:4.4;--sd:-.9s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-end" style="--x:88;--y:84;--w:3.6;--sd:-1.6s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-end" style="--x:7;--y:86;--w:4;--sd:-.5s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-end" style="--x:55;--y:112;--w:3.4;--sd:-1.2s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark at-end" style="--x:87;--y:107;--w:4.2;--sd:-.3s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+
+    <!-- on the snow: far pines and a snowman (those off to the sides only show on screens wider than a phone) -->
+    <svg class="pine" style="--x:-84;--y:126;--w:13" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:-62;--y:124;--w:11" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:-45;--y:126;--w:14" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:-27;--y:123;--w:10" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:-12;--y:125;--w:13" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:33;--y:123.5;--w:9" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:74;--y:123;--w:9" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:85;--y:125.5;--w:13" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:112;--y:125;--w:12" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:124;--y:123;--w:9" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:143;--y:126;--w:14" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:160;--y:124;--w:11" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="pine" style="--x:182;--y:126;--w:13" viewBox="0 0 40 56" aria-hidden="true"><use href="#pine"/></svg>
+    <svg class="prop" style="--x:79;--y:136;--w:11" viewBox="0 0 52 70" aria-hidden="true"><use href="#snowman"/></svg>
+    <svg class="bump" style="--x:-12;--y:158;--w:5" viewBox="0 0 22 12" aria-hidden="true"><use href="#bump"/></svg>
+    <svg class="bump" style="--x:30;--y:160;--w:5" viewBox="0 0 22 12" aria-hidden="true"><use href="#bump"/></svg>
+    <svg class="bump" style="--x:66;--y:162;--w:5" viewBox="0 0 22 12" aria-hidden="true"><use href="#bump"/></svg>
+    <svg class="bump" style="--x:46;--y:171;--w:4.5" viewBox="0 0 22 12" aria-hidden="true"><use href="#bump"/></svg>
+    <svg class="bump" style="--x:36;--y:150;--w:4.5" viewBox="0 0 22 12" aria-hidden="true"><use href="#bump"/></svg>
+    <svg class="bump" style="--x:57;--y:149;--w:4.5" viewBox="0 0 22 12" aria-hidden="true"><use href="#bump"/></svg>
+    <svg class="bump" style="--x:112;--y:160;--w:5" viewBox="0 0 22 12" aria-hidden="true"><use href="#bump"/></svg>
+
+    <!-- the tree: bulbs 1 to 9 and the star (10) come on in that order -->
+    <svg class="tree" viewBox="0 0 128 196" aria-hidden="true" stroke="#553e23" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse class="cast" cx="64" cy="186" rx="44" ry="6.5" stroke="none"/>
+      <rect x="54" y="160" width="20" height="27" rx="4" fill="#a9825e"/>
+      <path fill="#4c9a68" d="M64 86 C56 106 34 136 10 152 C3 158 8 169 18 167.6 C34 165.4 50 164 64 164 C78 164 94 165.4 110 167.6 C120 169 125 158 118 152 C94 136 72 106 64 86 Z"/>
+      <path fill="#57a672" d="M64 50 C57 68 39 92 20 106 C13.6 111.6 18 121.6 27 120.4 C40 118.6 52 117.6 64 117.6 C76 117.6 88 118.6 101 120.4 C110 121.6 114.4 111.6 108 106 C89 92 71 68 64 50 Z"/>
+      <path fill="#62b17c" d="M64 22 C59 36 46 54 33 64 C27.6 68.6 31.4 77.4 39.4 76.4 C48 75.2 56 74.6 64 74.6 C72 74.6 80 75.2 88.6 76.4 C96.6 77.4 100.4 68.6 95 64 C82 54 69 36 64 22 Z"/>
+      <path fill="none" stroke="#8fd0a3" stroke-width="3" opacity=".75" d="M52 48 C54.5 44.5 57 40.5 58.5 37 M43 92 C46.5 88.5 50 84 52.5 79.5 M36 138 C40 134.5 44 130 47 125.5"/>
+      <path fill="none" stroke="#ffe9a8" stroke-width="3" d="M23 144 Q64 164 105 142 M32 98 Q64 114 97 96 M43 58 Q64 69 86 56"/>
+      <g stroke-width="2.4">
+        <g class="bulb" data-o="1" style="--c:#ffd35c" transform="translate(32.8 148.2)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb" data-o="2" style="--c:#ff9db5" transform="translate(54.2 153.1)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb" data-o="3" style="--c:#c9a8ff" transform="translate(75.5 152.4)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb" data-o="4" style="--c:#fff6d6" transform="translate(95.2 146.7)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb" data-o="5" style="--c:#ffd35c" transform="translate(87.1 100.6)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb" data-o="6" style="--c:#b78bff" transform="translate(64.25 105.5)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb" data-o="7" style="--c:#ff9db5" transform="translate(41.6 102)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb" data-o="8" style="--c:#ffd35c" transform="translate(53.6 62)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb" data-o="9" style="--c:#b78bff" transform="translate(75.1 61)"><circle class="aura" r="10.5" stroke="none"/><circle class="glass" r="5.6"/></g>
+        <g class="bulb topper" data-o="10" style="--c:#ffd35c"><circle class="aura" cx="64" cy="18" r="25" stroke="none"/><path class="glass" stroke-width="3.4" d="M64 2 L68.7 11.5 L79.2 13.1 L71.6 20.5 L73.4 30.9 L64 26 L54.6 30.9 L56.4 20.5 L48.8 13.1 L59.3 11.5 Z"/></g>
+      </g>
+    </svg>
+
+    <!-- presents, candy canes and Christmas flowers: a few are out from the start, the rest pop up after the tree lights -->
+    <div class="deco early front" style="--x:24;--y:167;--w:8" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#holly"/></svg></div>
+    <div class="deco early front" style="--x:78;--y:168;--w:8.5" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#poin"/></svg></div>
+    <div class="deco early front" style="--x:-38;--y:168;--w:10;--box:#ff9db5;--rib:#fff" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#gift"/></svg></div>
+    <div class="deco early front" style="--x:140;--y:167;--w:7.5" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#cane"/></svg></div>
+    <div class="deco front" data-o="11" style="--x:6;--y:157;--w:11" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#gift"/></svg></div>
+    <div class="deco front" data-o="12" style="--x:17;--y:160;--w:9;--box:#ff9db5;--rib:#fff" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#gift"/></svg></div>
+    <div class="deco" data-o="13" style="--x:95;--y:150;--w:7" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#cane"/></svg></div>
+    <div class="deco front" data-o="14" style="--x:33.5;--y:164;--w:8.5" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#poin"/></svg></div>
+    <div class="deco front" data-o="15" style="--x:72;--y:165.5;--w:8" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#holly"/></svg></div>
+    <div class="deco front" data-o="16" style="--x:94.5;--y:159;--w:8.5" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#poin"/></svg></div>
+    <div class="deco" data-o="17" style="--x:-17;--y:149;--w:10.5;--box:#ffd35c;--rib:#e5565b" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#gift"/></svg></div>
+    <div class="deco" data-o="18" style="--x:117;--y:148;--w:7.5" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#cane"/></svg></div>
+    <div class="deco front" data-o="19" style="--x:-31;--y:156;--w:10;--box:#e5565b;--rib:#fff4c4" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#gift"/></svg></div>
+    <div class="deco front" data-o="20" style="--x:132;--y:156;--w:10.5;--box:#ff9db5;--rib:#fff" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#gift"/></svg></div>
+    <div class="deco" data-o="21" style="--x:-53;--y:150;--w:7.5" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#cane"/></svg></div>
+    <div class="deco" data-o="22" style="--x:151;--y:150;--w:10.5" aria-hidden="true"><svg viewBox="0 0 40 70"><use href="#gift"/></svg></div>
+
+    <!-- the penguin that brings the letter, and hers: the two stand on the snow together for the last chapter -->
+    <div class="actor" id="actor" aria-hidden="true">
+      <div class="shadow"></div>
+      <div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" data-hat style="--sw:2.3"></g></svg></div></div>
+    </div>
+    <div class="actor" id="her" style="--hat:#9462de" aria-hidden="true">
+      <div class="shadow"></div>
+      <div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" data-hat style="--sw:2.3"></g></svg></div></div>
+    </div>
+    <svg class="love" viewBox="0 0 32 30" aria-hidden="true"><use href="#heart"/></svg>
+
+    <!-- the last chapter's props, on the snow: the pebble, and the mirror she taps -->
+    <svg id="pebble" viewBox="0 0 32 30" aria-hidden="true"><use href="#heart"/><circle cx="10.6" cy="17.4" r="1.1" fill="#8f86ad"/><circle cx="20.6" cy="13.4" r=".9" fill="#8f86ad"/><circle cx="17" cy="21" r=".8" fill="#8f86ad"/></svg>
+    <button id="look" type="button" aria-label="Tocar el espejo" disabled>
+      <svg viewBox="0 0 44 56" aria-hidden="true">
+        <defs><clipPath id="glassB"><ellipse cx="22" cy="28" rx="15.2" ry="19.2"/></clipPath></defs>
+        <ellipse class="m-frame" cx="22" cy="28" rx="19" ry="23"/>
+        <path class="m-heart" d="M22 7.84 C21.28 7.12 18.4 5.32 18.4 3.34 C18.4 1.9 19.48 1.18 20.38 1.18 C21.1 1.18 21.71 1.65 22 2.37 C22.29 1.65 22.9 1.18 23.62 1.18 C24.52 1.18 25.6 1.9 25.6 3.34 C25.6 5.32 22.72 7.12 22 7.84 Z"/>
+        <ellipse class="m-glass" cx="22" cy="28" rx="15.2" ry="19.2"/>
+        <g clip-path="url(#glassB)"><g class="m-me" transform="translate(22 47.4) scale(-.36 .36)"><g data-pen="her" data-hat style="--hat:#9462de;--sw:2.8"></g></g></g>
+        <path class="m-shine" d="M11.4 22.6 Q12.8 15.4 18 12.6"/>
+        <g class="m-ask"><text class="q" x="22" y="32.6">?</text><text class="tap" x="22" y="39.8">toca aquí</text></g>
+      </svg>
+    </button>
+    <p id="chap" class="halo"></p>
+    <p id="bubble" aria-live="polite"></p>
+
+    <div id="fx" aria-hidden="true"></div>
+
+    <!-- opening -->
+    <div id="intro"><h1 class="halo" id="introTitle">Tienes una carta</h1></div>
+    <p id="hint" class="halo">Toca el sobre para abrirla</p>
+
+    <button id="envelope" type="button" aria-label="Abrir la carta">
+      <svg class="layer flap-open" viewBox="0 0 240 250" aria-hidden="true">
+        <path d="M15 106 L110 37 Q120 30 130 37 L225 106" fill="#f6dfb8" stroke="#553e23" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <svg class="layer" viewBox="0 0 240 250" aria-hidden="true">
+        <rect x="12" y="104" width="216" height="134" rx="14" fill="#f1d7aa" stroke="#553e23" stroke-width="6"/>
+      </svg>
+      <span class="layer letter" aria-hidden="true">
+        <svg viewBox="0 0 240 250">
+          <rect x="30" y="116" width="180" height="112" rx="9" fill="#fffdf6" stroke="#553e23" stroke-width="5"/>
+          <path d="M62 180 H178 M62 193 H178 M62 206 H150" fill="none" stroke="#d9c6f7" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="to"><small>PARA</small><b id="toName">ti</b></span>
+      </span>
+      <svg class="layer" viewBox="0 0 240 250" aria-hidden="true">
+        <path d="M12 116 Q12 104 23 105 L120 178 L217 105 Q228 104 228 116 L228 224 Q228 238 214 238 L26 238 Q12 238 12 224 Z"
+          fill="#fff3dc" stroke="#553e23" stroke-width="6" stroke-linejoin="round"/>
+        <ellipse cx="81" cy="219" rx="8" ry="4.6" fill="#f6a9b4" opacity=".8"/>
+        <ellipse cx="159" cy="219" rx="8" ry="4.6" fill="#f6a9b4" opacity=".8"/>
+        <ellipse class="eye" cx="97" cy="209" rx="4" ry="5.2" fill="#553e23"/>
+        <ellipse class="eye" cx="143" cy="209" rx="4" ry="5.2" fill="#553e23"/>
+        <path class="eye-happy" d="M91 211 Q97 203 103 211 M137 211 Q143 203 149 211" fill="none" stroke="#553e23" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M113 215 Q120 222 127 215" fill="none" stroke="#553e23" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+      <svg class="layer flap-shut" viewBox="0 0 240 250" aria-hidden="true">
+        <path d="M22 104 L218 104 Q230 104 221 112 L131 181 Q120 189 109 181 L19 112 Q10 104 22 104 Z"
+          fill="#ffe9c6" stroke="#553e23" stroke-width="6" stroke-linejoin="round"/>
+      </svg>
+      <svg class="layer seal" viewBox="0 0 240 250" aria-hidden="true"><use href="#heart" x="99" y="157" width="42" height="39.4"/></svg>
+      <svg class="layer" viewBox="0 0 240 250" aria-hidden="true"><g id="envHat" transform="translate(52.8 161.6) rotate(-16) scale(1.02)" stroke="#553e23" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"></g></svg>
+    </button>
+
+    <!-- the message -->
+    <div id="caption" aria-live="polite"></div>
+
+    <section id="finale">
+      <h2 class="title halo" id="title" aria-label="¡Feliz aniversario!"><span class="row" aria-hidden="true">¡Feliz</span><span class="row" aria-hidden="true">aniversario!</span></h2>
+      <p class="merry halo" id="wish" hidden></p>
+      <p class="dear halo">
+        <svg viewBox="0 0 32 30" aria-hidden="true"><use href="#heart"/></svg>
+        <span id="dear">mi amor</span>
+        <svg viewBox="0 0 32 30" aria-hidden="true"><use href="#heart"/></svg>
+      </p>
+      <p class="line halo" id="closing">Te amo hoy, mañana y siempre.</p>
+      <p class="fact" id="fact" hidden></p>
+      <p id="sign" class="halo" hidden>Con todo mi amor, <b id="from"></b></p>
+    </section>
+  </div>
+
+  <div id="snow" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true">
+    <svg class="a" data-part="la" viewBox="0 0 2000 44" preserveAspectRatio="xMidYMin slice"></svg>
+    <svg class="b" data-part="lb" viewBox="0 0 2000 44" preserveAspectRatio="xMidYMin slice"></svg>
+    <svg data-part="lw" viewBox="0 0 2000 44" preserveAspectRatio="xMidYMin slice"></svg>
+  </div>
+  <svg class="bush left" viewBox="0 0 200 100" aria-hidden="true"><use href="#bush"/></svg>
+  <svg class="bush right" viewBox="0 0 200 100" aria-hidden="true"><use href="#bush"/></svg>
+
+  <!-- the story's pages: each memory fills the screen, and the two penguins act it out -->
+  <div id="story" aria-hidden="true">
+
+    <!-- chapter 1: the mirror -->
+    <div class="page" id="pg-mirror" data-base="page">
+      <div class="pbox">
+        <svg class="art" viewBox="0 0 100 177.78">
+          <defs><clipPath id="glassA"><ellipse cx="22" cy="28" rx="15.2" ry="19.2"/></clipPath></defs>
+          <rect class="nol" x="-400" y="140" width="900" height="400" fill="#d8caf6"/>
+          <path d="M-400 140 H500" fill="none" stroke="#fff" stroke-width="1.4"/>
+          <ellipse class="nol" cx="50" cy="152" rx="46" ry="8.4" fill="#c5b1f0"/>
+          <ellipse cx="50" cy="152" rx="41" ry="6.5" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray=".1 3.2"/>
+          <path class="star" style="--sd:0.00s" transform="translate(12 62) scale(2.6)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.47s" transform="translate(87 57) scale(3.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.94s" transform="translate(81 86) scale(2.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.41s" transform="translate(15 97) scale(2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.88s" transform="translate(91 113) scale(2.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.35s" transform="translate(9 110) scale(2.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.22s" transform="translate(22 -8) scale(2.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.69s" transform="translate(78 -14) scale(2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.16s" transform="translate(-18 74) scale(2.6)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.63s" transform="translate(-42 104) scale(2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.10s" transform="translate(-70 60) scale(3)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.57s" transform="translate(-110 92) scale(2.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.44s" transform="translate(118 70) scale(2.6)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.91s" transform="translate(140 100) scale(2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.38s" transform="translate(172 62) scale(3)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.85s" transform="translate(205 96) scale(2.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <!-- the mirror on the wall: it pops in when the story gets to it -->
+          <g transform="translate(28 58)"><g id="wall">
+            <ellipse class="m-frame" cx="22" cy="28" rx="19" ry="23"/>
+            <path class="m-heart" d="M22 7.84 C21.28 7.12 18.4 5.32 18.4 3.34 C18.4 1.9 19.48 1.18 20.38 1.18 C21.1 1.18 21.71 1.65 22 2.37 C22.29 1.65 22.9 1.18 23.62 1.18 C24.52 1.18 25.6 1.9 25.6 3.34 C25.6 5.32 22.72 7.12 22 7.84 Z"/>
+            <ellipse class="m-glass" cx="22" cy="28" rx="15.2" ry="19.2"/>
+            <g clip-path="url(#glassA)"><g class="m-me" transform="translate(22 46.2) scale(-.4 .4)"><g data-pen="me" style="--sw:2.75"></g></g></g>
+            <path class="m-shine" d="M11.4 22.6 Q12.8 15.4 18 12.6"/>
+          </g></g>
+        </svg>
+        <div class="actor pal" id="m-her" data-x="-24" style="--feet:150;--size:48"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="m-me" data-x="24" style="--feet:150;--size:48"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" style="--sw:2.3"></g></svg></div></div></div>
+      </div>
+    </div>
+
+    <!-- chapter 2: the letter -->
+    <div class="page" id="pg-letter" data-base="page">
+      <div class="pbox">
+        <svg class="art" viewBox="0 0 100 177.78">
+          <!-- outdoors: clouds, a lawn, a bench; they give way to another place when the two go off to eat -->
+          <g class="l-out nol" fill="#fff"><g transform="translate(14 66) scale(1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(89 100) scale(0.8)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(-62 84) scale(1.1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(-140 62) scale(0.9)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(162 70) scale(1.1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(236 92) scale(0.9)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g></g>
+          <path class="star" style="--sd:0.00s" transform="translate(29 53) scale(0.8)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z"/>
+          <path class="star" style="--sd:-0.61s" transform="translate(77 58) scale(1)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z"/>
+          <path class="star" style="--sd:-1.22s" transform="translate(7 102) scale(0.8)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z"/>
+          <path class="star" style="--sd:-1.83s" transform="translate(93 76) scale(0.7)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z"/>
+          <path class="star" style="--sd:-2.44s" transform="translate(-24 70) scale(0.9)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z"/>
+          <path class="star" style="--sd:-0.45s" transform="translate(-96 104) scale(0.8)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z"/>
+          <path class="star" style="--sd:-1.06s" transform="translate(124 98) scale(0.9)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z"/>
+          <path class="star" style="--sd:-1.67s" transform="translate(196 58) scale(0.8)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z"/>
+          <rect class="nol l-floor" x="-400" y="134" width="900" height="400"/>
+          <path d="M-400 134 H500" fill="none" stroke="#fff" stroke-width="1.4"/>
+          <g class="l-out">
+            <g class="nol" transform="translate(6 164) scale(1)"><g fill="#fff"><circle cx="0.00" cy="-1.50" r="1.15"/><circle cx="1.43" cy="-0.46" r="1.15"/><circle cx="0.88" cy="1.21" r="1.15"/><circle cx="-0.88" cy="1.21" r="1.15"/><circle cx="-1.43" cy="-0.46" r="1.15"/></g><circle r="1" fill="#ffd36b"/></g>
+            <g class="nol" transform="translate(94 168) scale(1)"><g fill="#fff"><circle cx="0.00" cy="-1.50" r="1.15"/><circle cx="1.43" cy="-0.46" r="1.15"/><circle cx="0.88" cy="1.21" r="1.15"/><circle cx="-0.88" cy="1.21" r="1.15"/><circle cx="-1.43" cy="-0.46" r="1.15"/></g><circle r="1" fill="#ffd36b"/></g>
+            <g class="nol" transform="translate(21 171) scale(0.85)"><g fill="#fff"><circle cx="0.00" cy="-1.50" r="1.15"/><circle cx="1.43" cy="-0.46" r="1.15"/><circle cx="0.88" cy="1.21" r="1.15"/><circle cx="-0.88" cy="1.21" r="1.15"/><circle cx="-1.43" cy="-0.46" r="1.15"/></g><circle r="1" fill="#ffd36b"/></g>
+            <g class="nol" transform="translate(78 161) scale(0.85)"><g fill="#fff"><circle cx="0.00" cy="-1.50" r="1.15"/><circle cx="1.43" cy="-0.46" r="1.15"/><circle cx="0.88" cy="1.21" r="1.15"/><circle cx="-0.88" cy="1.21" r="1.15"/><circle cx="-1.43" cy="-0.46" r="1.15"/></g><circle r="1" fill="#ffd36b"/></g>
+            <g class="nol" transform="translate(-40 160) scale(1)"><g fill="#fff"><circle cx="0.00" cy="-1.50" r="1.15"/><circle cx="1.43" cy="-0.46" r="1.15"/><circle cx="0.88" cy="1.21" r="1.15"/><circle cx="-0.88" cy="1.21" r="1.15"/><circle cx="-1.43" cy="-0.46" r="1.15"/></g><circle r="1" fill="#ffd36b"/></g>
+            <g class="nol" transform="translate(-92 168) scale(1)"><g fill="#fff"><circle cx="0.00" cy="-1.50" r="1.15"/><circle cx="1.43" cy="-0.46" r="1.15"/><circle cx="0.88" cy="1.21" r="1.15"/><circle cx="-0.88" cy="1.21" r="1.15"/><circle cx="-1.43" cy="-0.46" r="1.15"/></g><circle r="1" fill="#ffd36b"/></g>
+            <g class="nol" transform="translate(130 164) scale(1)"><g fill="#fff"><circle cx="0.00" cy="-1.50" r="1.15"/><circle cx="1.43" cy="-0.46" r="1.15"/><circle cx="0.88" cy="1.21" r="1.15"/><circle cx="-0.88" cy="1.21" r="1.15"/><circle cx="-1.43" cy="-0.46" r="1.15"/></g><circle r="1" fill="#ffd36b"/></g>
+            <g class="nol" transform="translate(192 158) scale(1)"><g fill="#fff"><circle cx="0.00" cy="-1.50" r="1.15"/><circle cx="1.43" cy="-0.46" r="1.15"/><circle cx="0.88" cy="1.21" r="1.15"/><circle cx="-0.88" cy="1.21" r="1.15"/><circle cx="-1.43" cy="-0.46" r="1.15"/></g><circle r="1" fill="#ffd36b"/></g>
+            <rect x="11.5" y="122" width="3.6" height="31.4" rx="1.3" fill="#c99a6b"/>
+            <rect x="84.9" y="122" width="3.6" height="31.4" rx="1.3" fill="#c99a6b"/>
+            <rect x="9" y="124.4" width="82" height="5.2" rx="2" fill="#f0cfa6"/>
+            <rect x="9" y="132.4" width="82" height="5.2" rx="2" fill="#f0cfa6"/>
+            <rect x="7" y="140.5" width="86" height="6" rx="2.4" fill="#e8bd8e"/>
+          </g>
+          <!-- the letter, once it is open: wavy lines at first, and in the end what they meant -->
+          <g transform="translate(50 78)"><g id="sheet">
+            <rect x="-15" y="-20" width="30" height="40" rx="2.4" fill="#fffaf0"/>
+            <g class="l-lines" fill="none" stroke="#c9b3e8" stroke-width="1.2">
+              <path d="M-10 -12.6 q2.5 -2.2 5 0 t5 0 t5 0 t5 0"/>
+              <path d="M-10 -6.2 q2.5 -2.2 5 0 t5 0 t5 0 t5 0"/>
+              <path d="M-10 .2 q2.5 -2.2 5 0 t5 0 t5 0"/>
+              <path d="M-10 6.6 q2.5 -2.2 5 0 t5 0 t5 0 t5 0"/>
+            </g>
+            <text class="l-yes" x="0" y="2.4">¡Sí!</text>
+            <path transform="translate(7.6 13.2)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z" fill="#f29aa8" stroke-width=".9"/>
+          </g></g>
+        </svg>
+        <div class="actor pal" id="l-her" data-x="-17" style="--feet:145.5;--size:48"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="l-me" data-x="17" style="--feet:145.5;--size:48"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" style="--sw:2.3"></g></svg></div></div></div>
+        <svg class="art front" viewBox="0 0 100 177.78">
+          <!-- the envelope she holds, and hands over -->
+          <g class="l-env"><g class="l-arc"><g transform="translate(33 138.4) rotate(-6)">
+            <rect x="-6.5" y="-4.5" width="13" height="9" rx="1.2" fill="#fffaf0"/>
+            <path d="M-6.5 -3.4 L0 1.5 L6.5 -3.4" fill="none"/>
+            <path class="nol" transform="translate(0 1.5) scale(.5)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z" fill="#e5565b"/>
+          </g></g></g>
+          <!-- where they went to eat: a little table and a plate of chicken -->
+          <g class="l-table">
+            <ellipse class="nol" cx="50" cy="165.4" rx="10" ry="2" fill="rgba(85,62,35,.16)"/>
+            <rect x="48.2" y="151" width="3.6" height="13" fill="#e2c9a6"/>
+            <ellipse cx="50" cy="164.4" rx="6.6" ry="1.8" fill="#e2c9a6"/>
+            <ellipse cx="50" cy="150.4" rx="16" ry="3.9" fill="#fffaf2"/>
+            <ellipse cx="50" cy="148.8" rx="11.4" ry="2.5" fill="#fff"/>
+            <g transform="translate(46.2 143.6) rotate(-112) scale(1)"><rect x="3.6" y="-.95" width="6" height="1.9" rx=".9" fill="#fffaf2"/><circle cx="9.9" cy="-1.15" r="1.3" fill="#fffaf2"/><circle cx="9.9" cy="1.15" r="1.3" fill="#fffaf2"/><rect class="nol" x="8.1" y="-.42" width="1.9" height=".84" fill="#fffaf2"/><path d="M-5.4 0 C-5.4 -3 -2.6 -4.4 .4 -4 C3 -3.6 4.8 -1.6 5 0 C4.8 1.6 3 3.6 .4 4 C-2.6 4.4 -5.4 3 -5.4 0 Z" fill="#d98a44"/><path d="M-3.4 -1.4 C-2.6 -2.6 -1.2 -3 .2 -2.8" fill="none" stroke="#f3bd7c" stroke-width=".9"/></g>
+            <g transform="translate(53.8 143.6) rotate(-68) scale(1)"><rect x="3.6" y="-.95" width="6" height="1.9" rx=".9" fill="#fffaf2"/><circle cx="9.9" cy="-1.15" r="1.3" fill="#fffaf2"/><circle cx="9.9" cy="1.15" r="1.3" fill="#fffaf2"/><rect class="nol" x="8.1" y="-.42" width="1.9" height=".84" fill="#fffaf2"/><path d="M-5.4 0 C-5.4 -3 -2.6 -4.4 .4 -4 C3 -3.6 4.8 -1.6 5 0 C4.8 1.6 3 3.6 .4 4 C-2.6 4.4 -5.4 3 -5.4 0 Z" fill="#d98a44"/><path d="M-3.4 -1.4 C-2.6 -2.6 -1.2 -3 .2 -2.8" fill="none" stroke="#f3bd7c" stroke-width=".9"/></g>
+            <g transform="translate(49 146.2) rotate(8) scale(1.06)"><rect x="3.6" y="-.95" width="6" height="1.9" rx=".9" fill="#fffaf2"/><circle cx="9.9" cy="-1.15" r="1.3" fill="#fffaf2"/><circle cx="9.9" cy="1.15" r="1.3" fill="#fffaf2"/><rect class="nol" x="8.1" y="-.42" width="1.9" height=".84" fill="#fffaf2"/><path d="M-5.4 0 C-5.4 -3 -2.6 -4.4 .4 -4 C3 -3.6 4.8 -1.6 5 0 C4.8 1.6 3 3.6 .4 4 C-2.6 4.4 -5.4 3 -5.4 0 Z" fill="#d98a44"/><path d="M-3.4 -1.4 C-2.6 -2.6 -1.2 -3 .2 -2.8" fill="none" stroke="#f3bd7c" stroke-width=".9"/></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- chapter 3: the beach: a first kiss at sunset and, some time later, "Te amo" under the moon -->
+    <div class="page" id="pg-beach" data-base="page night">
+      <div class="pbox">
+        <svg class="art" viewBox="0 0 100 177.78">
+          <defs><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="-30" x2="0" y2="98"><stop offset="0" stop-color="#4a3a9c"/><stop offset=".5" stop-color="#a8539f"/><stop offset=".82" stop-color="#f4866e"/><stop offset="1" stop-color="#ffc57c"/></linearGradient><pattern id="foam" x="0" y="116.4" width="11" height="6" patternUnits="userSpaceOnUse"><path d="M0 0 H11 V1.4 Q5.5 7 0 1.4 Z" fill="#fff" stroke="none"/></pattern></defs>
+          <!-- the sunset sky; it fades into the night behind it, where the stars wait -->
+          <rect class="nol b-dusk" x="-400" y="-400" width="900" height="498" fill="url(#dusk)"/>
+          <g class="b-stars">
+          <path class="star" style="--sd:0.00s" transform="translate(10 58) scale(1.7)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.47s" transform="translate(24 70) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.94s" transform="translate(38 54) scale(1.5)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.41s" transform="translate(50 76) scale(1.1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.88s" transform="translate(90 52) scale(1.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.35s" transform="translate(92 84) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.22s" transform="translate(16 86) scale(1.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.69s" transform="translate(58 90) scale(1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.16s" transform="translate(33 88) scale(0.9)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.63s" transform="translate(6 12) scale(1.5)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.10s" transform="translate(30 8) scale(1.1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.57s" transform="translate(62 14) scale(1.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.44s" transform="translate(84 10) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.91s" transform="translate(12 31) scale(1.1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.38s" transform="translate(89 37) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.85s" transform="translate(20 -10) scale(1.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.32s" transform="translate(70 -16) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.19s" transform="translate(45 -26) scale(1.5)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.66s" transform="translate(-14 64) scale(1.5)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.13s" transform="translate(-36 40) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.60s" transform="translate(-60 80) scale(1.6)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.07s" transform="translate(-92 56) scale(1.3)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.54s" transform="translate(-120 24) scale(1.5)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.41s" transform="translate(114 60) scale(1.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-0.88s" transform="translate(136 34) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.35s" transform="translate(160 78) scale(1.6)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-1.82s" transform="translate(190 50) scale(1.3)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          <path class="star" style="--sd:-2.29s" transform="translate(214 22) scale(1.5)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+          </g>
+          <g id="shoot" class="nol"><path d="M0 0 L-8.8 -4.8" fill="none" stroke="#fff6cf" stroke-width=".9"/><path transform="scale(1.7)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z" fill="#fff6cf"/></g>
+          <!-- the sun, going down behind the sea, and the moon that comes up after it -->
+          <g class="b-sun"><circle class="nol" cx="50" cy="95" r="20" fill="#ffe2a0" opacity=".3"/><circle class="nol" cx="50" cy="95" r="12" fill="#ffe9b4"/></g>
+          <g class="b-moon">
+          <circle class="nol" cx="72" cy="66" r="15.5" fill="#fff7d6" opacity=".16"/>
+          <circle class="nol" cx="72" cy="66" r="9.4" fill="#fff7d6"/>
+          <circle class="nol" cx="68.6" cy="63.4" r="1.9" fill="#f3e3ae"/>
+          <circle class="nol" cx="75" cy="69.6" r="1.3" fill="#f3e3ae"/>
+          <circle class="nol" cx="73.8" cy="61.2" r=".9" fill="#f3e3ae"/>
+          </g>
+          <!-- the sea, with the moon on it -->
+          <rect class="nol" x="-400" y="98" width="900" height="24" fill="#737add"/>
+          <g class="b-glints" fill="none" stroke="#fff7d6" stroke-width="1">
+            <path class="glint" d="M66.5 102 H77.5"/>
+            <path class="glint" style="--sd:-.9s" d="M69.5 105.8 H74.5"/>
+            <path class="glint" style="--sd:-1.6s" d="M67 109.6 H77"/>
+            <path class="glint" style="--sd:-.5s" d="M70.2 113.2 H73.8"/>
+          </g>
+          <g fill="none" stroke="#a3a8f0" stroke-width=".9">
+            <path class="wavelet" d="M8 104 q3 -1.6 6 0 q3 1.6 6 0"/>
+            <path class="wavelet" style="--sd:-1.2s" d="M34 110 q3 -1.6 6 0 q3 1.6 6 0"/>
+            <path class="wavelet" style="--sd:-2s" d="M84 106.4 q3 -1.6 6 0 q3 1.6 6 0"/>
+            <path class="wavelet" style="--sd:-.6s" d="M-34 108 q3 -1.6 6 0 q3 1.6 6 0"/>
+            <path class="wavelet" style="--sd:-2.6s" d="M-84 103.6 q3 -1.6 6 0 q3 1.6 6 0"/>
+            <path class="wavelet" style="--sd:-1.8s" d="M122 110.4 q3 -1.6 6 0 q3 1.6 6 0"/>
+            <path class="wavelet" style="--sd:-.3s" d="M170 104.4 q3 -1.6 6 0 q3 1.6 6 0"/>
+          </g>
+          <!-- the sand, with foam at the water's edge -->
+          <rect class="nol" x="-400" y="119" width="900" height="400" fill="#ddd0f4"/>
+          <rect class="nol" x="-400" y="119" width="900" height="6.5" fill="#cdbdee"/>
+          <rect class="nol" x="-400" y="116.4" width="900" height="6" fill="url(#foam)"/>
+          <!-- the warm light of the sunset on the water and the sand, and the sun's path across the sea -->
+          <rect class="nol b-warm" x="-400" y="98" width="900" height="500" fill="#ff8f6b"/>
+          <g class="b-sunpath" fill="none" stroke="#ffe9b4" stroke-width="1.1"><path class="glint" d="M43 102 H57"/><path class="glint" style="--sd:-.9s" d="M46 105.8 H54"/><path class="glint" style="--sd:-1.6s" d="M44 109.6 H56"/><path class="glint" style="--sd:-.5s" d="M47.4 113.2 H52.6"/></g>
+          <!-- the log they sit on, some time later -->
+          <g class="b-log">
+            <ellipse class="nol" cx="50" cy="158.6" rx="45" ry="2.6" fill="rgba(58,42,140,.2)"/>
+            <rect x="6" y="146.4" width="88" height="11.4" rx="5.7" fill="#b98a62"/>
+            <ellipse cx="9.8" cy="152.1" rx="3.5" ry="5.2" fill="#ecd0a8"/>
+            <ellipse cx="9.8" cy="152.1" rx="1.5" ry="2.4" fill="none" stroke="#c9a57c" stroke-width=".8"/>
+            <path d="M38 150.4 H47 M52 154.6 H63 M84 150.6 H89 M17 154.8 H21" fill="none" stroke="#94694a" stroke-width=".9"/>
+          </g>
+          <g transform="translate(13 165) rotate(-12) scale(1.15)"><path d="M0 -5 L1.35 -1.86 L4.76 -1.55 L2.19 .71 L2.94 4.05 L0 2.3 L-2.94 4.05 L-2.19 .71 L-4.76 -1.55 L-1.35 -1.86 Z" fill="#f6a9b4" stroke-width=".95"/><circle class="nol" cx="-1" cy="-.5" r=".42" fill="#553e23"/><circle class="nol" cx="1" cy="-.5" r=".42" fill="#553e23"/></g>
+          <path transform="translate(84 166)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z" fill="none" stroke="#b9a6e6" stroke-width="1.3"/>
+        </svg>
+        <div class="actor pal" id="b-her" data-x="-26" style="--feet:152;--size:54"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="b-me" data-x="26" style="--feet:152;--size:54"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" style="--sw:2.3"></g></svg></div></div></div>
+      </div>
+    </div>
+
+    <!-- chapter 4: the concert -->
+    <div class="page" id="pg-concert" data-base="page night live">
+      <div class="pbox">
+        <svg class="art" viewBox="0 0 100 177.78">
+          <defs><pattern id="crowd" x="0" y="108" width="12.5" height="14" patternUnits="userSpaceOnUse"><g fill="#2c2371" stroke="none"><circle cx="6.25" cy="6.2" r="4.3"/><path d="M0 14 Q0 9.4 6.25 9.4 Q12.5 9.4 12.5 14 Z"/></g></pattern></defs>
+          <!-- the stage and its lights -->
+          <rect class="nol" x="-400" y="100" width="900" height="5.4" fill="#8e80f0"/>
+          <rect class="nol" x="-400" y="105" width="900" height="17" fill="#4b3da8"/>
+          <ellipse class="nol" cx="50" cy="102.7" rx="27" ry="2" fill="#c3b9fa" opacity=".75"/>
+          <path class="beam" style="transform-origin:-34px -60px;--sd:-.6s" d="M-34 -60 L-47 103 H-21 Z" fill="#f8a9c8" opacity=".18"/>
+          <path class="beam" style="transform-origin:22px -60px" d="M22 -60 L9 103 H35 Z" fill="#fff" opacity=".13"/>
+          <path class="beam" style="transform-origin:50px -60px;--sd:-1.1s" d="M50 -60 L36 103 H64 Z" fill="#ffe08a" opacity=".2"/>
+          <path class="beam" style="transform-origin:78px -60px;--sd:-2.2s" d="M78 -60 L65 103 H91 Z" fill="#f8a9c8" opacity=".18"/>
+          <path class="beam" style="transform-origin:134px -60px;--sd:-1.7s" d="M134 -60 L121 103 H147 Z" fill="#fff" opacity=".13"/>
+          <!-- a microphone and a guitar, waiting for the singer -->
+          <ellipse cx="42" cy="102.5" rx="3.3" ry=".95" fill="#3c3558"/>
+          <path d="M42 102.2 V86" fill="none" stroke-width="1.2"/>
+          <rect x="40.5" y="80.6" width="3" height="5.6" rx="1.5" fill="#e4dff3" transform="rotate(-16 42 83.4)"/>
+          <g transform="rotate(7 59 102)">
+            <path d="M59 79.6 V91" fill="none" stroke-width="2.7"/>
+            <path d="M59 79.6 V91" fill="none" stroke="#a9713f" stroke-width="1.3"/>
+            <rect x="57.5" y="75.4" width="3" height="4.4" rx="1" fill="#a9713f" stroke-width=".9"/>
+            <path d="M59 90.2 C61.7 90.2 62.7 92.1 62.1 94 C64.6 95.6 65 102.2 59 102.2 C53 102.2 53.4 95.6 55.9 94 C55.3 92.1 56.3 90.2 59 90.2 Z" fill="#f0b266"/>
+            <circle class="nol" cx="59" cy="96.6" r="1.55" fill="#553e23"/>
+          </g>
+          <g><g transform="translate(29 80)"><path class="nt" style="--sd:-.4s" d="M1.2 -4 C1.6 -2.6 3.9 -2.4 3.7 -.2 C3.2 -1.6 1.9 -1.9 1.2 -2 V2.4 C1.2 3.5 .2 4.2 -1 4.2 C-2.1 4.2 -2.9 3.6 -2.9 2.7 C-2.9 1.7 -1.9 1 -.7 1 C-.2 1 .2 1.1 .5 1.3 V-4 Z"/></g><g transform="translate(72 76)"><path class="nt" style="--sd:-1.6s" d="M1.2 -4 C1.6 -2.6 3.9 -2.4 3.7 -.2 C3.2 -1.6 1.9 -1.9 1.2 -2 V2.4 C1.2 3.5 .2 4.2 -1 4.2 C-2.1 4.2 -2.9 3.6 -2.9 2.7 C-2.9 1.7 -1.9 1 -.7 1 C-.2 1 .2 1.1 .5 1.3 V-4 Z"/></g><g transform="translate(50 68)"><path class="nt" style="--sd:-2.4s" d="M1.2 -4 C1.6 -2.6 3.9 -2.4 3.7 -.2 C3.2 -1.6 1.9 -1.9 1.2 -2 V2.4 C1.2 3.5 .2 4.2 -1 4.2 C-2.1 4.2 -2.9 3.6 -2.9 2.7 C-2.9 1.7 -1.9 1 -.7 1 C-.2 1 .2 1.1 .5 1.3 V-4 Z"/></g></g>
+          <!-- the crowd, and the floor where the two of them stand -->
+          <rect class="nol" x="-400" y="108" width="900" height="14" fill="url(#crowd)"/>
+          <rect class="nol" x="-400" y="120" width="900" height="400" fill="#a999ef"/>
+          <ellipse class="nol" cx="50" cy="153" rx="56" ry="15" fill="#c6b9f7"/>
+        </svg>
+        <div class="actor pal" id="c-her" data-x="-20" style="--feet:153;--size:54"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="c-me" data-x="20" style="--feet:153;--size:54"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" style="--sw:2.3"></g></svg></div></div></div>
+      </div>
+    </div>
+
+    <!-- chapter 5: restaurants -->
+    <div class="page" id="pg-dinner" data-base="page">
+      <div class="pbox">
+        <svg class="art" viewBox="0 0 100 177.78">
+          <defs><pattern id="dots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><g fill="#fff" stroke="none" opacity=".6"><circle cx="4" cy="4" r="1"/><circle cx="12" cy="12" r="1"/></g></pattern></defs>
+          <rect class="nol" x="-400" y="-400" width="900" height="527" fill="url(#dots)"/>
+          <!-- a string of lights; the script hangs the bulbs on it -->
+          <path d="M-190 47.6 Q-110 68.4 -30 47.6 Q50 68.4 130 47.6 Q210 68.4 290 47.6" fill="none" stroke-width=".9"/>
+          <g id="bulbs" stroke-width=".9"></g>
+          <rect class="nol" x="-400" y="127" width="900" height="400" fill="#fff" opacity=".45"/>
+          <path d="M-400 127 H500" fill="none" stroke="#fff" stroke-width="1.4"/>
+        </svg>
+        <div class="actor pal" id="d-her" data-x="-28" style="--feet:150;--size:52"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="d-me" data-x="28" style="--feet:150;--size:52"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" style="--sw:2.3"></g></svg></div></div></div>
+        <!-- the table, in front of them, and what gets served on it -->
+        <svg class="art front" viewBox="0 0 100 177.78">
+          <defs><pattern id="check" x="-4" y="151" width="8" height="8" patternUnits="userSpaceOnUse"><g stroke="none"><rect width="8" height="8" fill="#f6f0fe"/><rect width="4" height="8" fill="#b48cf0" opacity=".34"/><rect width="8" height="4" fill="#b48cf0" opacity=".34"/></g></pattern></defs>
+          <rect class="nol" x="-400" y="149" width="900" height="400" fill="url(#check)"/>
+          <rect x="-400" y="144.6" width="900" height="6.4" fill="#fffaf2"/>
+          <ellipse cx="50" cy="146.6" rx="14.5" ry="2.5" fill="#fff"/>
+          <g transform="translate(50 146)">
+            <g class="dish"><g transform="rotate(8)">
+              <path d="M-8.2 -12.2 Q0 -15 8.2 -12.2 L.7 -.5 Q0 .5 -.7 -.5 Z" fill="#ffd66b"/>
+              <path d="M-9 -11.6 Q0 -15.4 9 -11.6 Q10.1 -13.6 8.7 -14.7 Q0 -18.6 -8.7 -14.7 Q-10.1 -13.6 -9 -11.6 Z" fill="#e9a85c"/>
+              <circle cx="-2.7" cy="-9.7" r="1.6" fill="#e5565b" stroke-width=".8"/><circle cx="2.9" cy="-8.5" r="1.6" fill="#e5565b" stroke-width=".8"/><circle cx="0" cy="-4.7" r="1.3" fill="#e5565b" stroke-width=".8"/>
+            </g></g>
+            <g class="dish">
+              <g transform="translate(0 -5.6)"><path d="M-3.5 -4 V-1.2 Q-3.5 0 0 0 Q3.5 0 3.5 -1.2 V-4 Z" fill="#3c3558"/><ellipse cx="0" cy="-4" rx="3.5" ry="1.6" fill="#fff"/><ellipse class="nol" cx="0" cy="-4" rx="1.5" ry=".7" fill="#8fd18a"/></g>
+              <g transform="translate(-3.9 0)"><path d="M-3.5 -4 V-1.2 Q-3.5 0 0 0 Q3.5 0 3.5 -1.2 V-4 Z" fill="#3c3558"/><ellipse cx="0" cy="-4" rx="3.5" ry="1.6" fill="#fff"/><ellipse class="nol" cx="0" cy="-4" rx="1.5" ry=".7" fill="#f79a7c"/></g>
+              <g transform="translate(3.9 0)"><path d="M-3.5 -4 V-1.2 Q-3.5 0 0 0 Q3.5 0 3.5 -1.2 V-4 Z" fill="#3c3558"/><ellipse cx="0" cy="-4" rx="3.5" ry="1.6" fill="#fff"/><ellipse class="nol" cx="0" cy="-4" rx="1.5" ry=".7" fill="#f79a7c"/></g>
+            </g>
+            <g class="dish">
+              <path d="M-7 -2.8 H7 V-1.7 Q7 0 5 0 H-5 Q-7 0 -7 -1.7 Z" fill="#e9a85c"/>
+              <rect x="-7.7" y="-5.5" width="15.4" height="2.9" rx="1.45" fill="#8a5a33"/>
+              <path d="M-8.2 -5.5 Q-6.15 -3.7 -4.1 -5.5 Q-2.05 -3.7 0 -5.5 Q2.05 -3.7 4.1 -5.5 Q6.15 -3.7 8.2 -5.5 V-6.7 H-8.2 Z" fill="#8fd18a"/>
+              <path d="M-7.5 -6.6 Q-7.5 -12.8 0 -12.8 Q7.5 -12.8 7.5 -6.6 Z" fill="#e9a85c"/>
+              <g class="nol" fill="#fff3dc"><ellipse cx="-3" cy="-10" rx=".8" ry=".45" transform="rotate(-20 -3 -10)"/><ellipse cx="1.2" cy="-11" rx=".8" ry=".45"/><ellipse cx="3.6" cy="-9.2" rx=".8" ry=".45" transform="rotate(24 3.6 -9.2)"/></g>
+            </g>
+            <g class="dish">
+              <path d="M-5.6 -6 L-4.4 0 H4.4 L5.6 -6 Z" fill="#c3a2f3"/>
+              <path d="M-2.8 -5.6 L-2.2 -.6 M0 -5.6 V-.6 M2.8 -5.6 L2.2 -.6" fill="none" stroke-width=".7"/>
+              <path d="M-6.6 -6 C-8 -8.6 -5.4 -10 -4.4 -9.6 C-5 -12 -2.4 -13 -1.4 -12.4 C-1 -14.4 1 -14.4 1.4 -12.4 C2.4 -13 5 -12 4.4 -9.6 C5.4 -10 8 -8.6 6.6 -6 Z" fill="#f8a9c8"/>
+              <circle cx="0" cy="-14.9" r="1.7" fill="#e5565b" stroke-width=".9"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- chapter 6: the movies -->
+    <div class="page" id="pg-movies" data-base="page night">
+      <div class="pbox">
+        <svg class="art" viewBox="0 0 100 177.78">
+          <defs><clipPath id="silver"><rect x="12" y="54" width="76" height="46" rx="3"/></clipPath></defs>
+          <!-- the screen and what is showing: a caped hero flying over a city -->
+          <rect class="nol f-glow" x="5" y="47" width="90" height="60" rx="9" fill="#cdd6ff"/>
+          <rect class="nol" x="12" y="54" width="76" height="46" rx="3" fill="#bfe3ff"/>
+          <g clip-path="url(#silver)">
+            <g class="nol" fill="#fff"><g transform="translate(27 68) scale(0.6)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(72 63) scale(0.7)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g></g>
+            <g class="nol" fill="#8ea0ee"><rect x="12" y="89" width="9" height="12"/><rect x="21.6" y="83" width="8" height="18"/><rect x="30.2" y="91" width="9" height="10"/><rect x="61" y="85" width="8.4" height="16"/><rect x="70" y="90" width="8" height="11"/><rect x="78.6" y="81" width="9.4" height="20"/></g>
+            <g class="nol" fill="#a9b8f4"><rect x="39.8" y="93" width="10" height="8"/><rect x="50.4" y="88" width="10" height="13"/></g>
+            <g class="nol" fill="#fff3b8"><rect x="23.4" y="86" width="1.5" height="1.5"/><rect x="26.4" y="86" width="1.5" height="1.5"/><rect x="23.4" y="89.6" width="1.5" height="1.5"/><rect x="26.4" y="93.2" width="1.5" height="1.5"/><rect x="80.8" y="84" width="1.5" height="1.5"/><rect x="84" y="84" width="1.5" height="1.5"/><rect x="84" y="87.6" width="1.5" height="1.5"/><rect x="80.8" y="91.2" width="1.5" height="1.5"/><rect x="63.2" y="88" width="1.5" height="1.5"/><rect x="66" y="91.6" width="1.5" height="1.5"/><rect x="14.4" y="92" width="1.5" height="1.5"/><rect x="53" y="91" width="1.5" height="1.5"/><rect x="56.4" y="94.6" width="1.5" height="1.5"/></g>
+            <g class="f-hero"><g transform="translate(50 79) rotate(58)">
+              <path d="M-3 -4.4 C-5 -.4 -6 3 -6.6 6.6 Q-3.3 5 0 6.6 Q3.3 5 6.6 6.6 C6 3 5 -.4 3 -4.4 Z" fill="#e5565b"/>
+              <g transform="scale(.2)"><g data-pen="me" style="--sw:5.5"></g></g>
+            </g></g>
+          </g>
+          <rect x="12" y="54" width="76" height="46" rx="3" fill="none"/>
+          <!-- rows of seats: one behind, and the one the two of them sit in -->
+          <rect class="nol" x="-400" y="150" width="900" height="400" fill="#241d62"/>
+          <g><rect x="-389" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-347" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-305" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-263" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-221" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-179" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-137" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-95" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-53" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="-11" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="31" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="73" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="115" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="157" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="199" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="241" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="283" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="325" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="367" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="409" y="104" width="38" height="62" rx="7" fill="#a3466c"/><rect x="451" y="104" width="38" height="62" rx="7" fill="#a3466c"/></g>
+          <g><rect x="-411" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-369" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-327" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-285" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-243" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-201" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-159" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-117" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-75" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="-33" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="9" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="51" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="93" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="135" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="177" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="219" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="261" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="303" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="345" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="387" y="115" width="40" height="50" rx="7" fill="#d9596f"/><rect x="429" y="115" width="40" height="50" rx="7" fill="#d9596f"/></g>
+          <g><rect x="-373" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="-331" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="-289" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="-247" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="-205" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="-163" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="-121" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="-79" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="-37" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="5" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="47" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="89" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="131" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="173" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="215" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="257" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="299" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="341" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="383" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="425" y="140" width="6" height="26" rx="3" fill="#b9475d"/><rect x="467" y="140" width="6" height="26" rx="3" fill="#b9475d"/></g>
+          <g><rect x="-404.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-362.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-320.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-278.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-236.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-194.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-152.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-110.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-68.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="-26.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="15.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="57.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="99.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="141.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="183.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="225.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="267.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="309.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="351.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="393.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/><rect x="435.5" y="149" width="27" height="8.4" rx="4" fill="#ee7c8c"/></g>
+        </svg>
+        <div class="actor pal" id="f-her" data-x="-21" style="--feet:152;--size:52"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="f-me" data-x="21" style="--feet:152;--size:52"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" style="--sw:2.3"></g></svg></div></div></div>
+        <svg class="art front" viewBox="0 0 100 177.78">
+          <!-- the popcorn they share -->
+          <g fill="#fff3c9" stroke-width=".9"><circle cx="45.2" cy="141" r="2.5"/><circle cx="54.4" cy="140.6" r="2.6"/><circle cx="49.6" cy="139" r="3"/><circle cx="47.2" cy="142" r="2.1"/><circle cx="52.2" cy="141.8" r="2.3"/></g>
+          <path d="M42.6 142.6 H57.4 L55.6 157.6 H44.4 Z" fill="#fffaf2"/>
+          <g class="nol" fill="#e5565b"><path d="M42.6 142.6 H45.56 L46.64 157.6 H44.4 Z"/><path d="M48.52 142.6 H51.48 L51.12 157.6 H48.88 Z"/><path d="M54.44 142.6 H57.4 L55.6 157.6 H53.36 Z"/></g>
+          <path d="M42.6 142.6 H57.4 L55.6 157.6 H44.4 Z" fill="none"/>
+          <!-- the row in front -->
+          <g><rect x="-390" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-348" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-306" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-264" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-222" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-180" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-138" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-96" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-54" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="-12" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="30" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="72" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="114" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="156" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="198" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="240" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="282" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="324" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="366" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="408" y="166" width="40" height="62" rx="7" fill="#7d3a64"/><rect x="450" y="166" width="40" height="62" rx="7" fill="#7d3a64"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- chapter 7: the trips. Three places, one after another: a cruise ship, a castle with fireworks, a roller coaster -->
+    <div class="page" id="pg-trips" data-base="page v1">
+      <div class="pbox">
+        <svg class="art" viewBox="0 0 100 177.78">
+          <defs><linearGradient id="eve" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="130"><stop offset="0" stop-color="#2c2379"/><stop offset=".6" stop-color="#5546b8"/><stop offset="1" stop-color="#a58aea"/></linearGradient></defs>
+          <!-- the ship, seen from the pier -->
+          <g class="set s1">
+            <rect class="nol" x="-400" y="-400" width="900" height="978" fill="#d8edff"/>
+            <circle class="nol" cx="85" cy="60" r="12.5" fill="#fff3b8" opacity=".55"/>
+            <circle cx="85" cy="60" r="7.2" fill="#ffd76a"/>
+            <g class="nol" fill="#fff"><g transform="translate(17 64) scale(0.95)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(-58 78) scale(1.1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(-150 60) scale(0.9)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(150 74) scale(1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(232 58) scale(1.1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g></g>
+            <g class="t-ship">
+              <g class="nol" fill="#fff" opacity=".95"><circle cx="50.6" cy="59.6" r="2.9"/><circle cx="55.2" cy="54.2" r="2.3"/><circle cx="58.6" cy="50" r="1.6"/></g>
+              <path d="M43.6 81 L45 65 H54 L55.4 81 Z" fill="#f8a9b8"/>
+              <path class="nol" d="M44.75 68 H54.25 L54.62 72.2 H44.38 Z" fill="#9462de"/>
+              <rect x="33" y="80" width="33" height="9.6" rx="2.2" fill="#fff"/>
+              <rect x="23" y="88.8" width="53" height="10.4" rx="2.2" fill="#fff"/>
+              <g class="nol" fill="#9fd0ff"><rect x="37" y="83" width="3.4" height="3.4" rx=".8"/><rect x="43.2" y="83" width="3.4" height="3.4" rx=".8"/><rect x="49.4" y="83" width="3.4" height="3.4" rx=".8"/><rect x="55.6" y="83" width="3.4" height="3.4" rx=".8"/><rect x="27" y="92" width="3.4" height="3.4" rx=".8"/><rect x="33.4" y="92" width="3.4" height="3.4" rx=".8"/><rect x="39.8" y="92" width="3.4" height="3.4" rx=".8"/><rect x="46.2" y="92" width="3.4" height="3.4" rx=".8"/><rect x="52.6" y="92" width="3.4" height="3.4" rx=".8"/><rect x="59" y="92" width="3.4" height="3.4" rx=".8"/><rect x="65.4" y="92" width="3.4" height="3.4" rx=".8"/></g>
+              <path d="M8 98 H92 C90.6 106 86.6 111.4 80 114 H19 C13.6 111 9.6 105.6 8 98 Z" fill="#fff"/>
+              <path class="nol" d="M9.6 102.6 H90.5 C89.6 104.8 88.5 106.4 87.2 107.8 H13 C11.6 106.2 10.5 104.6 9.6 102.6 Z" fill="#b48cf0"/>
+            </g>
+            <rect class="nol" x="-400" y="110" width="900" height="40" fill="#8cc3f5"/>
+            <g fill="none" stroke="#fff" stroke-width=".9"><path class="wavelet" style="--sd:0s" d="M6 117 q3 -1.6 6 0 q3 1.6 6 0"/><path class="wavelet" style="--sd:-1.2s" d="M40 124 q3 -1.6 6 0 q3 1.6 6 0"/><path class="wavelet" style="--sd:-2s" d="M78 117 q3 -1.6 6 0 q3 1.6 6 0"/><path class="wavelet" style="--sd:-0.6s" d="M-36 121 q3 -1.6 6 0 q3 1.6 6 0"/><path class="wavelet" style="--sd:-2.6s" d="M-90 116 q3 -1.6 6 0 q3 1.6 6 0"/><path class="wavelet" style="--sd:-1.8s" d="M120 122 q3 -1.6 6 0 q3 1.6 6 0"/><path class="wavelet" style="--sd:-0.3s" d="M176 117 q3 -1.6 6 0 q3 1.6 6 0"/></g>
+            <rect class="nol" x="-400" y="134" width="900" height="400" fill="#eecda2"/>
+            <path d="M-400 134 H500" fill="none" stroke="#fff" stroke-width="1.4"/>
+            <path d="M-400 146.5 H500 M-400 161 H500 M-400 175.5 H500" fill="none" stroke="#dcb486" stroke-width=".8"/>
+          </g>
+          <!-- a storybook castle, with fireworks over it -->
+          <g class="set s2">
+            <rect class="nol" x="-400" y="-400" width="900" height="978" fill="url(#eve)"/>
+            <path class="star" style="--sd:0.00s" transform="translate(8 56) scale(1.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-0.47s" transform="translate(30 66) scale(1.1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-0.94s" transform="translate(68 56) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-1.41s" transform="translate(92 84) scale(1.3)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-1.88s" transform="translate(12 96) scale(1.1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-2.35s" transform="translate(86 106) scale(1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-0.22s" transform="translate(-20 70) scale(1.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-0.69s" transform="translate(-60 96) scale(1.1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-1.16s" transform="translate(-110 60) scale(1.5)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-1.63s" transform="translate(130 66) scale(1.4)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-2.10s" transform="translate(170 94) scale(1.1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-2.57s" transform="translate(220 58) scale(1.5)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-0.44s" transform="translate(50 10) scale(1.2)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-0.91s" transform="translate(20 30) scale(1.1)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <path class="star" style="--sd:-1.38s" transform="translate(80 26) scale(1.3)" d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1 Z"/>
+            <g transform="translate(15 78) scale(1)"><g class="fw" style="--sd:0s"><path d="M0 -3 V-8 M0 3 V8 M-3 0 H-8 M3 0 H8 M2.1 -2.1 L5.7 -5.7 M-2.1 -2.1 L-5.7 -5.7 M2.1 2.1 L5.7 5.7 M-2.1 2.1 L-5.7 5.7" fill="none" stroke="#ffd76a" stroke-width="1.3"/><circle class="nol" r="1.4" fill="#ffd76a"/></g></g><g transform="translate(86 70) scale(1.15)"><g class="fw" style="--sd:-0.7s"><path d="M0 -3 V-8 M0 3 V8 M-3 0 H-8 M3 0 H8 M2.1 -2.1 L5.7 -5.7 M-2.1 -2.1 L-5.7 -5.7 M2.1 2.1 L5.7 5.7 M-2.1 2.1 L-5.7 5.7" fill="none" stroke="#f8a9c8" stroke-width="1.3"/><circle class="nol" r="1.4" fill="#f8a9c8"/></g></g><g transform="translate(31 56) scale(0.75)"><g class="fw" style="--sd:-1.2s"><path d="M0 -3 V-8 M0 3 V8 M-3 0 H-8 M3 0 H8 M2.1 -2.1 L5.7 -5.7 M-2.1 -2.1 L-5.7 -5.7 M2.1 2.1 L5.7 5.7 M-2.1 2.1 L-5.7 5.7" fill="none" stroke="#c3a2f3" stroke-width="1.3"/><circle class="nol" r="1.4" fill="#c3a2f3"/></g></g><g transform="translate(71 86) scale(0.7)"><g class="fw" style="--sd:-0.4s"><path d="M0 -3 V-8 M0 3 V8 M-3 0 H-8 M3 0 H8 M2.1 -2.1 L5.7 -5.7 M-2.1 -2.1 L-5.7 -5.7 M2.1 2.1 L5.7 5.7 M-2.1 2.1 L-5.7 5.7" fill="none" stroke="#fff6cf" stroke-width="1.3"/><circle class="nol" r="1.4" fill="#fff6cf"/></g></g>
+            <ellipse class="nol" cx="50" cy="152" rx="170" ry="30" fill="#5748bb"/>
+            <rect class="nol" x="-400" y="150" width="900" height="400" fill="#5748bb"/>
+            <rect x="23" y="94" width="13" height="34" fill="#efe6fd"/>
+            <rect x="64" y="94" width="13" height="34" fill="#efe6fd"/>
+            <path d="M21.2 94 L29.5 77 L37.8 94 Z" fill="#f29ac0"/>
+            <path d="M62.2 94 L70.5 77 L78.8 94 Z" fill="#f29ac0"/>
+            <rect x="43.5" y="74" width="13" height="28" fill="#efe6fd"/>
+            <path d="M41.4 74 L50 55 L58.6 74 Z" fill="#b48cf0"/>
+            <path d="M50 55 V48.4" fill="none"/>
+            <path d="M50 48.4 L55.6 50.5 L50 52.6 Z" fill="#ffd76a"/>
+            <path d="M34 128 V97.5 H38.6 V100.5 H43.2 V97.5 H47.7 V100.5 H52.3 V97.5 H56.8 V100.5 H61.4 V97.5 H66 V128 Z" fill="#e3d7fa"/>
+            <path d="M45.6 128 V118.4 A4.4 4.4 0 0 1 54.4 118.4 V128 Z" fill="#9462de"/>
+            <g class="nol" fill="#6f3fc6"><rect x="48.4" y="81" width="3.2" height="5.6" rx="1.6"/><rect x="27.9" y="101" width="3.2" height="5.6" rx="1.6"/><rect x="68.9" y="101" width="3.2" height="5.6" rx="1.6"/><rect x="38.4" y="107" width="3" height="4.6" rx="1.5"/><rect x="58.6" y="107" width="3" height="4.6" rx="1.5"/></g>
+          </g>
+          <!-- a roller coaster, and a bar of chocolate half unwrapped -->
+          <g class="set s3">
+            <rect class="nol" x="-400" y="-400" width="900" height="978" fill="#ffefdc"/>
+            <g class="nol" fill="#fff"><g transform="translate(84 106) scale(0.7)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(-52 70) scale(1.1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(150 62) scale(1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(-140 92) scale(0.9)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g><g transform="translate(230 84) scale(1)"><ellipse cx="0" cy="0" rx="10" ry="4.2"/><ellipse cx="3.6" cy="-3.4" rx="6" ry="4.4"/><ellipse cx="-4" cy="-2.4" rx="4.6" ry="3.4"/></g></g>
+            <path d="M12 88 V126 M21 69 V126 M30 62 V126 M39 77 V126 M48 100.6 V126 M61 96 V126 M87 96 V126 M74 110 V126 M21 98 L30 86 L39 98 M21 114 L30 102 L39 114" fill="none" stroke="#c9b3e8" stroke-width="1.2"/>
+            <path d="M-400 112 H-12 C0 112 6 100 12 88 C18 74 22 62 30 62 C38 62 40 80 46 96 C50 106 54 110 60 110 H74 C82 110 87 104 87 96 C87 88 81 82 74 82 C67 82 61 88 61 96 C61 104 66 110 74 110 H500" fill="none" stroke="#9462de" stroke-width="2.6"/>
+            <path d="M-400 112 H-12 C0 112 6 100 12 88 C18 74 22 62 30 62 C38 62 40 80 46 96 C50 106 54 110 60 110 H74 C82 110 87 104 87 96 C87 88 81 82 74 82 C67 82 61 88 61 96 C61 104 66 110 74 110 H500" fill="none" stroke="#e9defb" stroke-width=".8" stroke-dasharray="1.6 2.4"/>
+            <g transform="translate(30 59.3)"><rect x="-5.4" y="-3.6" width="10.8" height="4.6" rx="1.6" fill="#e5565b"/><path class="nol" d="M-5 -1.5 H5 V-.5 H-5 Z" fill="#ffd76a"/><circle class="nol" cx="-3" cy="1.4" r="1.2" fill="#553e23"/><circle class="nol" cx="3" cy="1.4" r="1.2" fill="#553e23"/></g>
+            <g transform="translate(82 62) rotate(12)">
+              <rect x="-6.5" y="-9.5" width="13" height="19" rx="1.5" fill="#8a5a3c"/>
+              <path d="M0 -9.5 V1 M-6.5 -4.6 H6.5" fill="none" stroke="#6f452b" stroke-width=".8"/>
+              <path d="M-7.3 .6 L-4.4 2.4 L-1.5 .6 L1.5 2.4 L4.4 .6 L7.3 2.4 V8.4 Q7.3 10.4 5.3 10.4 H-5.3 Q-7.3 10.4 -7.3 8.4 Z" fill="#d9c7f7"/>
+            </g>
+            <rect class="nol" x="-400" y="126" width="900" height="400" fill="#fbd9b4"/>
+            <path d="M-400 126 H500" fill="none" stroke="#fff" stroke-width="1.4"/>
+          </g>
+        </svg>
+        <div class="actor pal" id="v-her" data-x="-20" style="--feet:152;--size:52"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="v-me" data-x="20" style="--feet:152;--size:52"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" style="--sw:2.3"></g></svg></div></div></div>
+      </div>
+    </div>
+
+    <!-- chapter 8: the family. A living room; her five nieces and nephews come running, one climbs up on a head, and everybody ends up in the picture on the wall -->
+    <div class="page" id="pg-family" data-base="page">
+      <div class="pbox">
+        <svg class="art" viewBox="0 0 100 177.78">
+          <rect class="nol" x="-400" y="-400" width="900" height="978" fill="#ffefdc"/>
+          <!-- beside the picture: a heart, a star -->
+          <rect x="4.5" y="63" width="13" height="15" rx="1.6" fill="#cfa775"/>
+          <rect x="6.5" y="65" width="9" height="11" rx=".8" fill="#fff9ee"/>
+          <path class="nol" transform="translate(11 70.6) scale(.92)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z" fill="#b48cf0"/>
+          <rect x="82.5" y="60" width="13" height="15" rx="1.6" fill="#cfa775"/>
+          <rect x="84.5" y="62" width="9" height="11" rx=".8" fill="#fff9ee"/>
+          <path class="nol" transform="translate(89 67.7) scale(.82)" d="M0 -4.6 L1.35 -1.5 L4.7 -1.2 L2.15 1 L2.95 4.3 L0 2.55 L-2.95 4.3 L-2.15 1 L-4.7 -1.2 L-1.35 -1.5 Z" fill="#ffd76a"/>
+          <!-- for a wide screen: a plant on one side, a lamp on the other -->
+          <g transform="translate(-27 136)">
+            <g fill="#8fc48a"><ellipse cx="-6" cy="-29" rx="4.4" ry="9.6" transform="rotate(-24 -6 -29)"/><ellipse cx="6.4" cy="-28" rx="4.4" ry="9.6" transform="rotate(26 6.4 -28)"/><ellipse cx="0" cy="-33" rx="4.6" ry="11.4"/></g>
+            <path d="M-8 -17 H8 L6 0 H-6 Z" fill="#f2a98d"/>
+          </g>
+          <g transform="translate(127 136)">
+            <path d="M0 0 V-52" fill="none" stroke-width="1.4"/>
+            <path d="M-6.5 0 H6.5" fill="none" stroke-width="1.8"/>
+            <path d="M-5.6 -66 H5.6 L9.6 -50 H-9.6 Z" fill="#ffd76a"/>
+          </g>
+          <!-- the big picture frame: it waits with a heart in it -->
+          <path d="M36 52 L50 44.6 L64 52" fill="none" stroke-width=".8"/>
+          <circle class="nol" cx="50" cy="44.6" r="1.1" fill="#553e23"/>
+          <rect x="22" y="52" width="56" height="42" rx="2.2" fill="#cfa775"/>
+          <rect x="25" y="55" width="50" height="36" rx="1" fill="#fff9ee"/>
+          <path class="nol" transform="translate(50 73.4) scale(1.7)" d="M0 3.6 C-1.2 2.6 -4.5 .4 -4.5 -1.8 C-4.5 -3.4 -3.3 -4.3 -2.2 -4.3 C-1.2 -4.3 -.4 -3.7 0 -2.8 C.4 -3.7 1.2 -4.3 2.2 -4.3 C3.3 -4.3 4.5 -3.4 4.5 -1.8 C4.5 .4 1.2 2.6 0 3.6 Z" fill="#e6d8fc"/>
+          <!-- the picture itself: everybody, small, as they stand at the end -->
+          <g class="s-photo">
+            <rect class="nol" x="25" y="55" width="50" height="36" rx="1" fill="#e9defb"/>
+            <path class="nol" d="M25 80 H75 V90 Q75 91 74 91 H26 Q25 91 25 90 Z" fill="#fffaf2"/>
+              <g transform="translate(40.94 80.8) scale(0.2116)"><g data-pen="her" style="--sw:2.93"></g></g>
+              <g transform="translate(59.34 80.8) scale(0.2116)"><g data-pen="me" style="--sw:2.93"></g></g>
+              <g transform="translate(59.34 68.95) scale(0.1426)"><g data-pen="k3" style="--sw:4.35"></g></g>
+              <g transform="translate(35.19 89.08) scale(0.1426)"><g data-pen="k1" style="--sw:4.35"></g></g>
+              <g transform="translate(43.24 89.08) scale(0.1426)"><g data-pen="k2" style="--sw:4.35"></g></g>
+              <g transform="translate(55.2 89.08) scale(0.1426)"><g data-pen="k4" style="--sw:4.35"></g></g>
+              <g transform="translate(66.24 89.08) scale(0.1426)"><g data-pen="k5" style="--sw:4.35"></g></g>
+            <rect x="25" y="55" width="50" height="36" rx="1" fill="none"/>
+          </g>
+          <!-- the floor, and a rug to stand on -->
+          <rect class="nol" x="-400" y="136" width="900" height="400" fill="#f6d7b8"/>
+          <path d="M-400 136 H500" fill="none" stroke="#fff" stroke-width="1.4"/>
+          <ellipse class="nol" cx="50" cy="160" rx="47" ry="14.5" fill="#e3d3fb"/>
+          <ellipse cx="50" cy="160" rx="41.6" ry="11.6" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray=".2 3"/>
+        </svg>
+        <div class="actor pal" id="s-her" data-x="-21" style="--feet:150;--size:46"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="her" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="s-me" data-x="19" style="--feet:150;--size:46"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="me" style="--sw:2.3"></g></svg></div></div></div>
+        <div class="actor pal" id="s-k3" data-x="19" style="--feet:124.24;--size:31"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="k3" style="--sw:3.4"></g></svg></div></div></div>
+        <div class="actor pal" id="s-k1" data-x="-33.5" style="--feet:168;--size:31"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="k1" style="--sw:3.4"></g></svg></div></div></div>
+        <div class="actor pal" id="s-k2" data-x="-16" style="--feet:168;--size:31"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="k2" style="--sw:3.4"></g></svg></div></div></div>
+        <div class="actor pal" id="s-k4" data-x="10" style="--feet:168;--size:31"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="k4" style="--sw:3.4"></g></svg></div></div></div>
+        <div class="actor pal" id="s-k5" data-x="34" style="--feet:168;--size:31"><div class="shadow"></div><div class="jump"><div class="breath"><svg class="body" viewBox="-50 -94 100 100"><g data-pen="k5" style="--sw:3.4"></g></svg></div></div></div>
+        <div class="s-flash"></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="sound" type="button" aria-pressed="true" aria-label="Sonido">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.4 H7.6 L12.4 5.2 V18.8 L7.6 14.6 H4 Z" fill="#553e23" stroke="#553e23" stroke-width="1.4" stroke-linejoin="round"/>
+      <path class="waves" d="M15.4 9.2 A4 4 0 0 1 15.4 14.8 M17.9 6.7 A7.5 7.5 0 0 1 17.9 17.3" fill="none" stroke="#553e23" stroke-width="2" stroke-linecap="round"/>
+      <path class="muted" d="M15.6 9.4 L20.8 14.6 M20.8 9.4 L15.6 14.6" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div id="bar">
+    <button id="again" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 12 A6.8 6.8 0 1 0 7.4 7 M7.6 3.2 V7.4 H11.8" fill="none" stroke="#553e23" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ver otra vez
+    </button>
+  </div>
+</main>
+
+<script>
+/* ---------- The words. Change these to make the card yours. ---------- */
+const CARD = {
+  to: "",        // her name, e.g. "Ana". Empty shows "mi amor"
+  from: "",      // your name for the signature. Empty hides the signature
+  years: 0,      // how many years you are celebrating. 0 hides it
+  since: "",     // the day it began, "YYYY-MM-DD". Empty hides the day counter
+  // The story, chapter by chapter. Change a line to "" to leave it out.
+  hello:    ["¡Mira quién viene dando saltitos!", "Te trae un cuento: el nuestro."],
+  chapters: ["Capítulo 1 · El espejo", "Capítulo 2 · La carta", "Capítulo 3 · La playa", "Capítulo 4 · El concierto", "Capítulo 5 · Los restaurantes", "Capítulo 6 · El cine", "Capítulo 7 · Los viajes", "Capítulo 8 · La familia", "Capítulo 9 · Hoy"],
+  // 1 · what she said, and what happened next
+  mirror:   ["Todo empezó con una frase tuya:"],
+  phrase:   "Mírate al espejo y sabrás quién me gusta.",      // her penguin says it, in a speech bubble
+  looked:   ["Me miré…", "…¡y era yo!", "Así empezó lo nuestro."],
+  letter:   ["Un día me diste una carta.", "La leí…", "…y no entendí que era tu «sí».", "Me levanté… ¡y nos fuimos a comer pollo!", "Ya éramos novios… ¡y yo sin darme cuenta!"],
+  // 3 · the beach: the first kiss at sunset; then, some time later in the same place, "Te amo" on a log under the moon
+  beach:    ["Un atardecer, frente al mar…", "…nos dimos nuestro primer beso.", "Tiempo después, allí mismo…", "…sentados en un tronco, bajo la luna…", "…te dije:", "Como Link y Marin… pero lo nuestro no era un sueño."],
+  said:     "Te amo",                                          // said in a speech bubble, after the fifth line
+  // 3 · the concert
+  concert:  ["Mi primer concierto de Alex Campos…", "…fue contigo."],
+  // 4 · restaurants: a new dish comes with each of the first two lines
+  dinner:   ["Y claro, restaurantes…", "…y más restaurantes…", "Porque contigo todo sabe mejor."],
+  movies:   ["Y el cine: Avengers, Marvel…", "…y todas las que nos faltan.", "I love you 3000."],
+  trips:    ["Y los viajes: los cruceros…", "…Disney…", "…y Hersheypark.", "Contigo, cualquier lugar es mi favorito."],
+  // her family: the nieces and nephews come running, and everybody ends up in the picture on the wall
+  family:   ["Y contigo llegó otra alegría:", "ser parte de tu familia…", "…y ser como un tío para tus sobrinos.", "Tu familia, que ya siento mía."],
+  // 5 · today, on the snow
+  today:    ["Y aquí estamos hoy."],
+  pebble:   ["Los pingüinos regalan su piedrita más bonita…", "…a quien eligen para siempre.", "Esta es la mía."],
+  turn:     ["Ahora me toca a mí decírtelo:"],
+  mine:     "Mírate al espejo y sabrás a quién amo.",         // the other penguin says it back, in a speech bubble
+  goOn:     "Anda, mírate…",                                    // then the mirror waits for her tap
+  seen:     ["Eres tú.", "Siempre has sido tú."],
+  wish:     "y feliz Navidad",          // a small second line under the title; "" leaves it out
+  closing:  "Y este cuento…\ncontinuará.",   // \n starts a new line
+};
+
+/* ---------- Stage ---------- */
+const $ = (id) => document.getElementById(id);
+const scene = $("scene"), envelope = $("envelope"), caption = $("caption"), fx = $("fx");
+// The two penguins on the snow: one brings the letter, and hers joins it for the last chapter.
+const onSnow = (id) => { const el = $(id); return { el, jumper: el.querySelector(".jump"), body: el.querySelector(".body"), shadow: el.querySelector(".shadow"), x: 0 }; };
+const hero = onSnow("actor"), her = onSnow("her");
+// What the story switches on, in order: the tree's bulbs, its star, then the presents and the rest.
+const decor = [...document.querySelectorAll("[data-o]")].sort((a, b) => a.dataset.o - b.dataset.o);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const look = $("look"), chap = $("chap"), bubble = $("bubble"), pebble = $("pebble");
+const everyone = [hero, her];      // every penguin, the pages' ones too: a new screen size moves them all
+const FEET_Y = 153;                 // where the penguins stand, in box units
+const HIS = 24, HERS = -6;         // where each one ends up, side by side, from the middle
+const HEARTS = ["#9462de", "#b48cf0", "#cdb4f5", "#7f48d2", "#f29aa8", "#e5565b", "#ffffff"];
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+let u = 4;                          // one box unit in pixels
+let actorX = 0;                     // the first penguin's distance from the middle, in box units
+function measure() {
+  u = Math.min(scene.clientWidth / 100, scene.clientHeight / 177.78);
+  scene.style.setProperty("--u", u.toFixed(3) + "px");
+  scene.style.setProperty("--sh", scene.clientHeight + "px");
+  everyone.forEach((a) => place(a, a.x));
+}
+function place(a, x) {
+  a.x = x;
+  if (a === hero) actorX = x;
+  a.el.style.transform = "translateX(" + (x * u).toFixed(1) + "px)";
+}
+
+/* ---------- Timing that a replay can stop ---------- */
+let run = 0, state = "intro", floating = 0;
+const animations = new Set(), timers = new Set();
+class Stopped extends Error {}
+
+function later(fn, ms) {
+  const mine = run;
+  const t = setTimeout(() => { timers.delete(t); if (mine === run) fn(); }, ms);
+  timers.add(t);
+}
+function pause(ms) {
+  const mine = run;
+  return new Promise((ok, stop) => {
+    const t = setTimeout(() => { timers.delete(t); if (mine === run) ok(); else stop(new Stopped()); }, ms);
+    timers.add(t);
+  });
+}
+// Runs an animation and waits for it; throws Stopped if the card was restarted meanwhile.
+// The wait also ends on the clock, so a browser that draws slowly cannot hold the story up.
+function play(el, frames, options) {
+  const o = Object.assign({ fill: "both", easing: "linear" }, options);
+  const a = el.animate(frames, o);
+  animations.add(a);                          // kept until reset(), which undoes them all for a replay
+  const drawn = a.finished.then(() => {}, () => { throw new Stopped(); });
+  return Promise.race([drawn, pause((o.delay || 0) + o.duration + 40)]);
+}
+// The same, for animations nobody waits for.
+const fire = (el, frames, options) => play(el, frames, options).catch(() => {});
+// For hearts and dust: animate once, then take the element away.
+function fling(el, frames, options) {
+  const o = Object.assign({ fill: "both", easing: "linear" }, options);
+  const a = el.animate(frames, o);
+  animations.add(a);
+  setTimeout(() => { animations.delete(a); el.remove(); }, (o.delay || 0) + o.duration + 60);
+}
+
+/* ---------- Sound: a small music box made with the Web Audio API, no files ---------- */
+const Sound = (() => {
+  let ctx = null, bus = null, master = null, on = true, timer = 0, step = 0, nextAt = 0, ending = false;
+  const F = { Fs4: 369.99, G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25, Cs5: 554.37, D5: 587.33, E5: 659.25, G5: 783.99,
+              A5: 880.0, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, A6: 1760.0, B6: 1975.53 };
+  // "Jingle Bells" (J. L. Pierpont, 1857), the chorus in G: sixteen bars of eight steps. A dot holds the note before it.
+  const TUNE = [
+    "B5 . B5 . B5 . . .", "B5 . B5 . B5 . . .", "B5 . D6 . G5 . . A5", "B5 . . . . . . .",
+    "C6 . C6 . C6 . . C6", "C6 . B5 . B5 . B5 B5", "B5 . A5 . A5 . B5 .", "A5 . . . D6 . . .",
+    "B5 . B5 . B5 . . .", "B5 . B5 . B5 . . .", "B5 . D6 . G5 . . A5", "B5 . . . . . . .",
+    "C6 . C6 . C6 . . C6", "C6 . B5 . B5 . B5 B5", "D6 . D6 . C6 . A5 .", "G5 . . . . . . .",
+  ].map((bar) => bar.split(" "));
+  // Underneath, a soft broken chord for each half bar.
+  const CHORD = { G: ["G4", "D5", "B4", "D5"], C: ["G4", "E5", "C5", "E5"], A: ["A4", "E5", "Cs5", "E5"],
+                  D: ["Fs4", "D5", "A4", "D5"], d: ["Fs4", "D5", "C5", "D5"] };
+  const HARMONY = "GGGGGGGGCCGGAADdGGGGGGGGCCGGDdGG";
+  const LADDER = ["D5", "E5", "G5", "A5", "B5", "D6", "E6", "G6", "A6"];
+  const STEP = 0.25;                // seconds between steps
+
+  // Must first be called from a tap: phones only allow sound after one.
+  function wake() {
+    try {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx();
+        master = ctx.createGain(); master.gain.value = on ? 1 : 0; master.connect(ctx.destination);
+        bus = ctx.createGain(); bus.connect(master);
+        const echo = ctx.createDelay(1), back = ctx.createGain(), wet = ctx.createGain();
+        echo.delayTime.value = STEP * 1.5; back.gain.value = 0.24; wet.gain.value = 0.2;
+        bus.connect(echo); echo.connect(back); back.connect(echo); echo.connect(wet); wet.connect(master);
+      }
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    } catch (err) { ctx = null; }
+  }
+  function bell(freq, when, vol, len) {
+    if (!ctx) return;
+    const t = Math.max(when, ctx.currentTime + 0.005), g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    g.connect(bus);
+    [[1, 1], [2, 0.28], [3, 0.1]].forEach(([mult, amp]) => {
+      const o = ctx.createOscillator(), part = ctx.createGain();
+      o.type = "sine"; o.frequency.value = freq * mult; part.gain.value = amp;
+      o.connect(part); part.connect(g); o.start(t); o.stop(t + len + 0.05);
+    });
+  }
+  function sweep(from, to, len, vol) {
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.005, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len + 0.06);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + len + 0.1);
+  }
+  // A faint shake of sleigh bells.
+  function jingle(when, vol) {
+    if (!ctx) return;
+    const t = Math.max(when, ctx.currentTime + 0.005), g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+    g.connect(bus);
+    [3136, 3951, 4699, 6272].forEach((freq) => {
+      const o = ctx.createOscillator();
+      o.type = "sine"; o.frequency.value = freq; o.connect(g); o.start(t); o.stop(t + 0.13);
+    });
+  }
+  function tick() {
+    if (!ctx) return;
+    while (nextAt < ctx.currentTime + 0.5) {
+      if (ending && step % 64 === 0) {            // end on a rolled home chord, where a line of the song ends
+        ["D5", "G5", "B5", "D6", "G6"].forEach((n, i) => bell(F[n], nextAt + i * 0.11, 0.07, 2.8));
+        stopMusic();
+        return;
+      }
+      const bar = (step >> 3) % 16, beat = step & 7, note = TUNE[bar][beat];
+      if (note !== ".") bell(F[note], nextAt, beat === 0 ? 0.08 : 0.066, 1.5);
+      bell(F[CHORD[HARMONY[bar * 2 + (beat >> 2)]][beat & 3]], nextAt, 0.026, 0.9);
+      if ((beat & 1) === 0) jingle(nextAt, beat === 0 ? 0.012 : 0.007);
+      step++; nextAt += STEP;
+    }
+  }
+  function music() {
+    if (!ctx || timer) return;
+    ending = false; step = 0; nextAt = ctx.currentTime + 0.12;
+    tick(); timer = setInterval(tick, 110);
+  }
+  function stopMusic() { clearInterval(timer); timer = 0; }
+  const now = () => (ctx ? ctx.currentTime : 0);
+  return {
+    wake, music, stopMusic,
+    finish() { ending = true; },
+    pop() { sweep(700, 1500, 0.09, 0.13); },
+    swish() { sweep(480, 900, 0.1, 0.05); },
+    boing() { sweep(270, 560, 0.13, 0.085); },
+    chime() { bell(F.D6, now(), 0.09, 1.2); bell(F.G6, now() + 0.1, 0.09, 1.4); },
+    plip(i) { bell(F[LADDER[i % 9]], now(), 0.05, 0.5); },
+    sparkle() { ["B5", "D6", "G6", "B6"].forEach((n, i) => bell(F[n], now() + i * 0.09, 0.09, 2)); },
+    isOn: () => on,
+    setOn(v) { on = v; if (ctx) master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.03); },
+    hush(hidden) { if (ctx) (hidden ? ctx.suspend() : ctx.resume()).catch(() => {}); },
+  };
+})();
+
+/* ---------- Hearts, dust and other small things ---------- */
+// A transform that puts an element's centre at box position (x, y).
+const at = (x, y, scale, turn) =>
+  "translate(" + (x * u).toFixed(1) + "px," + (y * u).toFixed(1) + "px) translate(-50%,-50%) scale(" + (scale == null ? 1 : scale) + ") rotate(" + (turn || 0) + "deg)";
+
+function makeHeart(size, color) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 32 30");
+  s.setAttribute("class", "heart");
+  s.style.setProperty("--s", size.toFixed(2));
+  s.style.color = color;
+  s.innerHTML = '<use href="#heart"/>';
+  fx.appendChild(s);
+  return s;
+}
+function burst(x, y, count, o) {
+  o = o || {};
+  const reach = o.reach || 30, size = o.size || [4, 7], time = o.time || [900, 1500];
+  for (let i = 0; i < count; i++) {
+    const h = makeHeart(rand(size[0], size[1]), pick(HEARTS));
+    const angle = rand(-Math.PI * 0.95, -Math.PI * 0.05), r = rand(reach * 0.45, reach);
+    const dx = Math.cos(angle) * r, dy = Math.sin(angle) * r, spin = rand(-50, 50);
+    fling(h, [
+      { transform: at(x, y, 0.2, 0), opacity: 0 },
+      { transform: at(x + dx * 0.75, y + dy * 0.75, 1, spin * 0.5), opacity: 1, offset: 0.4 },
+      { transform: at(x + dx, y + dy + reach * 0.12, 0.85, spin), opacity: 0 },
+    ], { duration: rand(time[0], time[1]), delay: rand(0, 140), easing: "cubic-bezier(.2,.8,.3,1)" });
+  }
+}
+function popHeart(x, y, size) {
+  const h = makeHeart(size, "#9462de");
+  fling(h, [
+    { transform: at(x, y + 4, 0, -20), opacity: 0 },
+    { transform: at(x, y, 1.18, 6), opacity: 1, offset: 0.25 },
+    { transform: at(x, y - 0.6, 1, 0), opacity: 1, offset: 0.4 },
+    { transform: at(x + 1, y - 3.5, 1, 5), opacity: 1, offset: 0.78 },
+    { transform: at(x + 2, y - 9, 0.9, 9), opacity: 0 },
+  ], { duration: 2000, easing: "ease-out" });
+}
+function floatHeart() {
+  const h = makeHeart(rand(3.4, 6.4), pick(HEARTS));
+  const x = rand(4, 96), y = rand(150, 178), rise = rand(70, 112), swing = rand(4, 10) * (Math.random() < 0.5 ? -1 : 1);
+  fling(h, [
+    { transform: at(x, y, 0.4, -10), opacity: 0 },
+    { transform: at(x + swing, y - rise * 0.25, 1, 8), opacity: 0.95, offset: 0.2 },
+    { transform: at(x - swing * 0.6, y - rise * 0.62, 1, -8), opacity: 0.9, offset: 0.62 },
+    { transform: at(x + swing * 0.4, y - rise, 0.9, 6), opacity: 0 },
+  ], { duration: rand(5200, 7600) });
+}
+function startFloating() {
+  if (floating) return;
+  floatHeart();
+  floating = setInterval(() => { if (!document.hidden) floatHeart(); }, calm ? 1900 : 640);
+}
+function puff(x, y) {
+  if (y == null) y = FEET_Y;
+  [-1, 1].forEach((side) => {
+    const d = document.createElement("i");
+    d.className = "puff";
+    fx.appendChild(d);
+    fling(d, [
+      { transform: at(50 + x + side * 7, y, 0.4), opacity: 0.9 },
+      { transform: at(50 + x + side * 15, y - 1.8, 1.2), opacity: 0 },
+    ], { duration: 430, easing: "ease-out" });
+  });
+}
+// The tree's bulbs come on one by one, then its star, then the presents and the rest pop up around it.
+function lightUp() {
+  decor.filter((d) => !d.classList.contains("bloom")).forEach((d, i) => {
+    later(() => {
+      d.classList.add("bloom");
+      if (d.classList.contains("topper")) Sound.chime();
+      else if (d.classList.contains("bulb")) Sound.plip(i);
+    }, i * 190);
+  });
+}
+
+/* ---------- The two penguins: a big round head on a tiny body; hers wears a bow, the other one a scarf ---------- */
+// A Santa hat for a penguin's head. Its tip falls to the right; flip turns it the other way.
+function santaHat(flip) {
+  return '<g class="hat"' + (flip ? ' transform="scale(-1 1)"' : "") + ">" +
+    '<path class="hat-cone" d="M-23.1 -54.8 C-21 -70 -8 -81.5 7 -80.5 C20 -79.6 31.5 -74 36.8 -65.5 C32 -68.4 26.6 -69.6 21.6 -68.2 C24 -64 25 -59 24.4 -54 A44.84 44.84 0 0 0 -23.1 -54.8 Z"/>' +
+    '<path class="hat-fur" d="M-31.4 -53.8 A48.84 48.84 0 0 1 31.4 -53.8 A4 4 0 0 1 26.2 -47.6 A40.84 40.84 0 0 0 -26.2 -47.6 A4 4 0 0 1 -31.4 -53.8 Z"/>' +
+    '<circle class="hat-fur" cx="39.2" cy="-62.6" r="6"/>' +
+    "</g>";
+}
+// One penguin, standing with its feet at (0, 0). kind is "her" or "me"; hat puts the Santa hat on.
+function penguin(kind, hat) {
+  const her = kind === "her";
+  return '<g class="pen-in">' +
+    '<g class="pen-feet"><ellipse cx="-7.6" cy="-2.4" rx="6" ry="3.1"/><ellipse cx="7.6" cy="-2.4" rx="6" ry="3.1"/></g>' +
+    '<path class="pen-coat" d="M-13 -23 C-18 -14 -19.4 -8 -16.8 -5 C-14.2 -2.6 14.2 -2.6 16.8 -5 C19.4 -8 18 -14 13 -23 Z"/>' +
+    '<ellipse class="pen-tum" cx="0" cy="-10.4" rx="9.4" ry="5.6"/>' +
+    // the head and the white of the face
+    '<path class="pen-coat" d="M0 -60 C20 -60 32 -51 32 -38 C32 -25 20 -17 0 -17 C-20 -17 -32 -25 -32 -38 C-32 -51 -20 -60 0 -60 Z"/>' +
+    '<path class="pen-tum" d="M0 -47 C4 -53 16 -54 21.5 -48 C27 -42 27 -32 21.5 -26 C16 -21 8 -20 0 -20 C-8 -20 -16 -21 -21.5 -26 C-27 -32 -27 -42 -21.5 -48 C-16 -54 -4 -53 0 -47 Z"/>' +
+    '<g class="fl fl-l"><path d="M-15.78 -16.03 A7.6 4.4 -40 1 1 -27.42 -6.25 A7.6 4.4 -40 1 1 -15.78 -16.03 Z"/></g>' +
+    '<g class="fl fl-r"><path d="M15.78 -16.03 A7.6 4.4 40 1 0 27.42 -6.25 A7.6 4.4 40 1 0 15.78 -16.03 Z"/></g>' +
+    (her ? "" : '<g class="scarf">' +
+      '<path d="M7 -12.6 L13.8 -14.2 L15.8 -5 L9.2 -3.6 Z"/>' +
+      '<path d="M-17.4 -21.4 C-6 -17.2 6 -17.2 17.4 -21.4 C18.8 -19.2 19 -16.4 17.8 -14.2 C6 -10 -6 -10 -17.8 -14.2 C-19 -16.4 -18.8 -19.2 -17.4 -21.4 Z"/>' +
+      '<ellipse cx="10.4" cy="-13.8" rx="3.8" ry="3.2"/>' + "</g>") +
+    '<ellipse class="pen-blush" cx="-20.4" cy="-29.4" rx="3.9" ry="2.4"/><ellipse class="pen-blush" cx="20.4" cy="-29.4" rx="3.9" ry="2.4"/>' +
+    '<g class="eyes-open"><ellipse class="eye" cx="-13.2" cy="-34.8" rx="3" ry="3.4"/><ellipse class="eye" cx="13.2" cy="-34.8" rx="3" ry="3.4"/></g>' +
+    '<path class="eyes-shut" d="M-16.8 -33.4 Q-13.2 -38 -9.6 -33.4 M9.6 -33.4 Q13.2 -38 16.8 -33.4"/>' +
+    '<path class="pen-beak" d="M-3.6 -32.6 Q0 -34.6 3.6 -32.6 Q2.6 -28.6 0 -28.4 Q-2.6 -28.6 -3.6 -32.6 Z"/>' +
+    (hat ? santaHat(her) : (her ? "" : '<path class="tuft" d="M-1.6 -59.6 C-3.4 -63.8 -1.4 -66.4 1.2 -66.8 M1 -59.8 C1.4 -63 3.8 -64.8 6.4 -64.2"/>')) +
+    (her ? '<g class="bow" transform="translate(' + (hat ? "14 -59" : "17 -54.4") + ') rotate(14) scale(.8)">' +
+      '<path d="M0 -1 C-5 -9.6 -14.4 -8.4 -13.2 -.6 C-14.2 6.6 -6 7.4 0 1.2 Z"/>' +
+      '<path d="M0 -1 C5 -9.6 14.4 -8.4 13.2 -.6 C14.2 6.6 6 7.4 0 1.2 Z"/>' +
+      '<circle cx="0" cy="0" r="3.4"/></g>' : "") +
+    "</g>";
+}
+// The five little ones, drawn as baby penguins in the grown-ups' own colours.
+// Each keeps what tells them apart: the two girls their sun hats, bows, beads, bags and
+// outfits (and one of them a warm brown face); the boys their fringe, cowlick or
+// side-swept cut, the bow tie and braces, the blue T-shirts, the name tag and the toy
+// made of coloured pipes.
+const KIDS = {
+  k1: { face: "#b9805a", blush: "#dd7867", hat: "#ecd39b", band: "#f7a8c4", bow: [-15.5, -57.2, -10], top: "#fffdf8", bottom: "#fdeee4", print: "flowers", beads: "#f48fb1", bag: "#eed6a6", charm: "bow" },
+  k2: { hat: "#fbf4e2", band: "#efe2c0", bow: [-6.5, -56.2, -4], top: "#f89bbb", bottom: "#fdeaf0", print: "stripes", beads: "#b9a2ec", bag: "#fffdf8", charm: "flower" },
+  k3: { cut: "fringe", eyes: "#5b3421", top: "#fffdf8", bottom: "#ab713f", braces: "#ab713f" },
+  k4: { cut: "heart", cowlick: true, top: "#2f9fdd", bottom: "#3f5fa8", low: true, label: true, smiling: true },
+  k5: { cut: "swept", top: "#2f9fdd", bottom: "#3f5fa8", low: true, pipes: true, smiling: true },
+};
+const KID_CHIN = " C27 -42 27 -32 21.5 -26 C16 -21 8 -20 0 -20 C-8 -20 -16 -21 -21.5 -26 C-27 -32 -27 -42 -21.5 -48 Z";
+// The pale face. Its top edge is the hairline, so each cut shows without drawing hair.
+const KID_FACE = {
+  // a penguin's usual heart-shaped face
+  heart: "M-21.5 -48 C-16 -54 -4 -53 0 -47 C4 -53 16 -54 21.5 -48" + KID_CHIN,
+  // a straight fringe of five round locks
+  fringe: "M-21.5 -48 Q-17.2 -38.5 -12.9 -49 Q-8.6 -38.5 -4.3 -49.4 Q0 -38.5 4.3 -49.4 Q8.6 -38.5 12.9 -49 Q17.2 -38.5 21.5 -48" + KID_CHIN,
+  // parted on one side and swept across
+  swept: "M-21.5 -48 C-17.6 -52.4 -11 -54.2 -4.6 -52.6 C5 -50.2 15 -47.4 24.4 -44.2 C26.6 -39 26 -31 21.5 -26 C16 -21 8 -20 0 -20 C-8 -20 -16 -21 -21.5 -26 C-27 -32 -27 -42 -21.5 -48 Z",
+};
+// One of the little ones, standing with its feet at (0, 0), in the penguins' own measures.
+function kid(kind) {
+  const k = KIDS[kind], f = (c) => (c ? ' style="fill:' + c + '"' : "");
+  const thin = ' stroke-width="1.7"', bare = ' stroke="none"';
+  let s = '<g class="pen-in">';
+  s += '<g class="pen-feet"><ellipse cx="-7.6" cy="-2.4" rx="6" ry="3.1"/><ellipse cx="7.6" cy="-2.4" rx="6" ry="3.1"/></g>';
+  // what they wear: the bottoms first, then the top over them
+  s += "<path" + f(k.bottom) + ' d="M-13 -23 C-18 -14 -19.4 -8 -16.8 -5 C-14.2 -2.6 14.2 -2.6 16.8 -5 C19.4 -8 18 -14 13 -23 Z"/>';
+  if (k.print === "flowers") s += "<g" + bare + '><g fill="#f08fb1"><circle cx="-12" cy="-7.6" r="1.25"/><circle cx="-6.6" cy="-5.4" r="1.25"/><circle cx="5" cy="-7.4" r="1.25"/><circle cx="11" cy="-5.6" r="1.25"/></g>' +
+    '<g fill="#8fbf7f"><circle cx="-9.4" cy="-6" r=".9"/><circle cx="8" cy="-6.6" r=".9"/><circle cx="-3.4" cy="-7.6" r=".9"/></g></g>';
+  if (k.print === "stripes") s += '<path d="M-13 -9.6 V-5 M-8.8 -9.2 V-4.4 M-4.6 -9 V-4 M4.6 -9 V-4 M8.8 -9.2 V-4.4 M13 -9.6 V-5" fill="none" stroke="#f39ab6" stroke-width="1.5"/>';
+  s += '<path d="M0 -8 V-3.5" fill="none"' + thin + "/>";
+  s += "<path" + f(k.top) + ' d="' + (k.low
+    ? "M-13 -23 C-16.1 -17.42 -17.82 -12.99 -18.05 -9.72 C-9 -7.2 9 -7.2 18.05 -9.72 C17.82 -12.99 16.1 -17.42 13 -23 Z"
+    : "M-13 -23 C-15.5 -18.5 -17.1 -14.75 -17.75 -11.75 C-9 -9.4 9 -9.4 17.75 -11.75 C17.1 -14.75 15.5 -18.5 13 -23 Z") + '"/>';
+  if (k.braces) s += '<path d="M-7.4 -10.6 L-9 -19 M7.4 -10.6 L9 -19" fill="none" stroke="' + k.braces + '" stroke-width="3.2"/><g fill="#ecd9ae"' + bare + '><circle cx="-7.4" cy="-11" r="1.5"/><circle cx="7.4" cy="-11" r="1.5"/></g>';
+  if (k.label) s += '<rect x="-5.4" y="-15.4" width="10.8" height="3.6" rx=".8" fill="#fff"' + bare + "/>";
+  if (k.beads) s += '<path d="M-6 -18 Q0 -12.6 6 -18" fill="none" stroke="' + k.beads + '" stroke-width="1.3"/>';
+  if (k.bag) s += '<path d="M-10 -19.4 L10.6 -11.4" fill="none"' + thin + "/>";
+  // the head: a penguin's, with the pale face, pink cheeks and a little beak.
+  // The cowlick goes behind it, so only the curl past the edge of the head shows.
+  if (k.cowlick) s += '<path class="pen-coat" d="M-13 -55 C-15 -61 -20.6 -65.6 -27.6 -65.4 C-25 -63.4 -24.6 -60.6 -27 -58 C-28.4 -55.6 -28 -52.6 -26 -50.4 Z"/>';
+  s += '<path class="pen-coat" d="M0 -60 C20 -60 32 -51 32 -38 C32 -25 20 -17 0 -17 C-20 -17 -32 -25 -32 -38 C-32 -51 -20 -60 0 -60 Z"/>';
+  s += '<path class="pen-tum"' + f(k.face) + ' d="' + KID_FACE[k.cut || "heart"] + '"/>';
+  s += '<ellipse class="pen-blush"' + f(k.blush) + ' cx="-20.4" cy="-29.4" rx="3.9" ry="2.4"/><ellipse class="pen-blush"' + f(k.blush) + ' cx="20.4" cy="-29.4" rx="3.9" ry="2.4"/>';
+  if (k.smiling) s += '<path d="M-16.8 -33.2 Q-13.2 -37.8 -9.6 -33.2 M9.6 -33.2 Q13.2 -37.8 16.8 -33.2" fill="none"/>';
+  else s += '<g class="eyes-open"><ellipse class="eye" cx="-13.2" cy="-34.8" rx="3" ry="3.4"' + f(k.eyes) + '/><ellipse class="eye" cx="13.2" cy="-34.8" rx="3" ry="3.4"' + f(k.eyes) + "/></g>" +
+    '<path class="eyes-shut" d="M-16.8 -33.4 Q-13.2 -38 -9.6 -33.4 M9.6 -33.4 Q13.2 -38 16.8 -33.4"/>';
+  s += '<path class="pen-beak" d="M-3.6 -32.6 Q0 -34.6 3.6 -32.6 Q2.6 -28.6 0 -28.4 Q-2.6 -28.6 -3.6 -32.6 Z"/>';
+  if (k.braces) s += '<g fill="' + k.braces + '"' + thin + '><path d="M0 -15.2 L-6.4 -19 V-11.6 Z M0 -15.2 L6.4 -19 V-11.6 Z"/><circle cx="0" cy="-15.2" r="2"/></g>';
+  // the girls' sun hats, each with its band and bow
+  if (k.hat) {
+    s += "<g" + f(k.hat) + '><ellipse cx="0" cy="-51.4" rx="37.4" ry="7.4"/><path d="M-21.6 -52.4 C-22.4 -66.4 -13.4 -75 0 -75 C13.4 -75 22.4 -66.4 21.6 -52.4 C10 -49.2 -10 -49.2 -21.6 -52.4 Z"/></g>';
+    s += "<path" + f(k.band) + ' d="M-21.9 -58.4 C-10 -55 10 -55 21.9 -58.4 L21.6 -52.4 C10 -49.2 -10 -49.2 -21.6 -52.4 Z"/>';
+    s += "<g" + f(k.band) + thin + ' transform="translate(' + k.bow[0] + " " + k.bow[1] + ") rotate(" + k.bow[2] + ') scale(.46)">' +
+      '<path d="M0 -1 C-5 -9.6 -14.4 -8.4 -13.2 -.6 C-14.2 6.6 -6 7.4 0 1.2 Z"/><path d="M0 -1 C5 -9.6 14.4 -8.4 13.2 -.6 C14.2 6.6 6 7.4 0 1.2 Z"/><circle cx="0" cy="0" r="3.4"/></g>';
+  }
+  // flippers, with a short sleeve over the top half
+  s += '<g class="fl fl-l"><path d="M-15.78 -16.03 A7.6 4.4 -40 1 1 -27.42 -6.25 A7.6 4.4 -40 1 1 -15.78 -16.03 Z"/><path' + f(k.top) + ' d="M-25.03 -13.98 A7.6 4.4 -40 1 1 -19.4 -7.28 Z"/></g>';
+  s += '<g class="fl fl-r"><path d="M15.78 -16.03 A7.6 4.4 40 1 0 27.42 -6.25 A7.6 4.4 40 1 0 15.78 -16.03 Z"/><path' + f(k.top) + ' d="M25.03 -13.98 A7.6 4.4 40 1 0 19.4 -7.28 Z"/></g>';
+  // what they carry: a little bag at the hip, or a toy made of coloured pipes
+  if (k.bag) {
+    s += '<path d="M9.2 -13.4 H20.6 V-8.6 C20.6 -5.4 18.2 -3.8 14.9 -3.8 C11.6 -3.8 9.2 -5.4 9.2 -8.6 Z" fill="' + k.bag + '"' + thin + "/>";
+    s += k.charm === "bow"
+      ? '<g fill="#f7a8c4"' + bare + '><path d="M14.9 -8.8 L10.9 -11.4 V-6.2 Z M14.9 -8.8 L18.9 -11.4 V-6.2 Z"/></g>'
+      : '<g fill="#6fbfe6"' + bare + '><circle cx="13.3" cy="-8.8" r="1.35"/><circle cx="16.5" cy="-8.8" r="1.35"/><circle cx="14.9" cy="-10.4" r="1.35"/><circle cx="14.9" cy="-7.2" r="1.35"/><circle cx="14.9" cy="-8.8" r=".95" fill="#fff2a8"/></g>';
+  }
+  if (k.pipes) s += '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-9.6 -16 H-1 V-6.6 H9.6 V-16 H18.6" stroke="#553e23" stroke-width="7"/>' +
+    '<path d="M9.6 -11.4 V-16 H18.6" stroke="#44b25a" stroke-width="3.7"/>' +
+    '<path d="M4.4 -6.6 H9.6 V-11.4" stroke="#3b86e2" stroke-width="3.7" stroke-linecap="butt"/>' +
+    '<path d="M-1 -11.4 V-6.6 H4.4" stroke="#f8d24a" stroke-width="3.7" stroke-linecap="butt"/>' +
+    '<path d="M-9.6 -16 H-1 V-11.4" stroke="#ea5145" stroke-width="3.7"/>' +
+    '<path d="M-1 -11.4 V-11.3" stroke="#ea5145" stroke-width="3.7" stroke-linecap="butt"/></g>';
+  return s + "</g>";
+}
+document.querySelectorAll("[data-pen]").forEach((g) => {
+  const who = g.getAttribute("data-pen");
+  g.innerHTML = KIDS[who] ? kid(who) : penguin(who, g.hasAttribute("data-hat"));
+});
+
+/* ---------- Christmas trimmings ---------- */
+$("envHat").innerHTML = santaHat(true);                     // the envelope wears one too
+// The string of lights: the same scallop of wire, repeated across the top of the screen.
+document.querySelectorAll(".lights svg").forEach((row) => {
+  let uses = "";
+  for (let k = 0; k < 20; k++) uses += '<use href="#' + row.dataset.part + '" x="' + k * 100 + '"/>';
+  row.innerHTML = uses;
+});
+// Snowflakes: the same ones every time, more of them on a wide screen.
+(() => {
+  let seed = 20261219;
+  const next = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const count = Math.round(Math.max(26, Math.min(64, 26 + 22 * scene.clientWidth / Math.max(1, scene.clientHeight))));
+  let flakes = "";
+  for (let k = 0; k < count; k++) {
+    const time = 9 + next() * 9;
+    flakes += '<i style="--fx:' + (next() * 100).toFixed(1) + '%;--fy:' + (next() * 96).toFixed(1) + '%;--fs:' + (0.9 + next() * 1.3).toFixed(2) +
+      ';--fo:' + (0.6 + next() * 0.4).toFixed(2) + ';--ft:' + time.toFixed(1) + 's;--fd:-' + (next() * time).toFixed(1) + 's;--sway:' + (next() * 10 - 5).toFixed(1) + '"></i>';
+  }
+  $("snow").innerHTML = flakes;
+})();
+
+/* ---------- The story's pages ---------- */
+// Each memory is a page that fills the screen, and it has its own two penguins to act it out.
+const scenes = {};
+document.querySelectorAll(".page").forEach((p) => { scenes[p.id.slice(3)] = p; });
+const pals = {};
+document.querySelectorAll(".pal").forEach((el) => {
+  const a = onSnow(el.id);
+  a.fy = parseFloat(el.style.getPropertyValue("--feet"));      // where its feet are, for the dust of a hop
+  a.feet0 = a.fy;                                              // and where they are when its page opens
+  a.home = Number(el.dataset.x);                                // where it stands when its page opens
+  a.x = a.home;
+  pals[el.id] = a;
+  everyone.push(a);
+});
+const dishes = [...document.querySelectorAll(".dish")];
+let page = null, tapped = null;
+
+// Puts a page's penguin back where it starts: its spot, its height, its eyes open.
+function sendHome(a) {
+  a.el.className = "actor pal";
+  a.el.style.setProperty("--feet", a.feet0);
+  a.fy = a.feet0;
+  place(a, a.home);
+}
+
+// The restaurant's string of lights: a bulb every 12 units along the wire, far enough for a wide screen.
+(() => {
+  const colors = ["#ffd76a", "#f8a9b8", "#c3a2f3"];
+  let out = "";
+  for (let x = -106, i = 0; x <= 206; x += 12, i++) {
+    const t = (x + 190) % 160 / 160, y = 47.6 + 41.6 * t * (1 - t);
+    out += '<path d="M' + x + " " + y.toFixed(2) + ' v1.3" fill="none"/>' +
+      '<circle class="lamp" style="--sd:' + (-(i % 5) * 0.44).toFixed(2) + 's" cx="' + x + '" cy="' + (y + 3.1).toFixed(2) + '" r="2.1" fill="' + colors[i % 3] + '"/>';
+  }
+  $("bulbs").innerHTML = out;
+})();
+
+// Turns to a page: it opens over the one before it in a growing circle, with its penguins on their marks.
+async function turnTo(name) {
+  const next = scenes[name], old = page;
+  for (const id in pals) {
+    if (!next.contains(pals[id].el)) continue;
+    sendHome(pals[id]);
+  }
+  next.className = next.dataset.base + " on arriving";
+  page = next;
+  scene.classList.toggle("dark", next.classList.contains("night"));
+  Sound.swish();
+  if (calm) await play(next, [{ opacity: 0 }, { opacity: 1 }], { duration: 450, fill: "none" });
+  else await play(next, [{ clipPath: "circle(0% at 50% 62%)" }, { clipPath: "circle(125% at 50% 62%)" }], { duration: 760, easing: "cubic-bezier(.5,0,.3,1)", fill: "none" });
+  next.classList.remove("arriving");
+  if (old && old !== next) old.className = old.dataset.base;
+}
+
+// Closes the last page: it shrinks away, and the snow is there again.
+async function closeBook() {
+  const old = page;
+  page = null;
+  scene.classList.remove("dark");
+  if (!old) return;
+  Sound.swish();
+  if (calm) await play(old, [{ opacity: 1 }, { opacity: 0 }], { duration: 450 });
+  else await play(old, [{ clipPath: "circle(125% at 50% 62%)" }, { clipPath: "circle(0% at 50% 62%)" }], { duration: 760, easing: "cubic-bezier(.6,0,.4,1)" });
+  old.className = old.dataset.base;
+}
+
+// The chapter's name, small, above the words. chapter("") hides it.
+function chapter(text) {
+  if (text) chap.textContent = text;
+  chap.classList.toggle("on", !!text);
+}
+
+// A speech bubble. Its bottom edge sits at `bottom` and its tail points down at `tail` (box units, like `left` and `width`).
+function speak(text, left, width, bottom, tail) {
+  bubble.textContent = "«" + text + "»";
+  bubble.style.setProperty("--bx", left);
+  bubble.style.setProperty("--bw", width);
+  bubble.style.setProperty("--by", bottom);
+  bubble.style.setProperty("--bt", tail - left);
+  Sound.pop();
+  return play(bubble, calm
+    ? [{ opacity: 0 }, { opacity: 1 }]
+    : [{ opacity: 0, transform: "scale(.3)" }, { opacity: 1, transform: "scale(1.06)", offset: 0.6 }, { opacity: 1, transform: "scale(1)" }],
+    { duration: 480, easing: "ease-out" });
+}
+function hush() {
+  return play(bubble, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: calm ? "scale(1)" : "scale(.6)" }], { duration: 260, easing: "ease-in" });
+}
+
+// A big ? or ! that pops up beside a head and floats away.
+function mark(sign, x, y) {
+  const m = document.createElement("b");
+  m.className = "mark halo";
+  m.textContent = sign;
+  fx.appendChild(m);
+  fling(m, [
+    { transform: at(x, y + 4, 0.2, -18), opacity: 0 },
+    { transform: at(x, y, 1.15, 8), opacity: 1, offset: 0.16 },
+    { transform: at(x, y, 1, 0), opacity: 1, offset: 0.28 },
+    { transform: at(x, y - 1.5, 1, 0), opacity: 1, offset: 0.8 },
+    { transform: at(x, y - 5, 0.9, 0), opacity: 0 },
+  ], { duration: 1900 });
+}
+
+// A little jump on the spot, with no dust and no sound.
+function bounce(a, height, ms) {
+  if (calm) return;
+  const Y = (v) => "translateY(" + (-v * u).toFixed(1) + "px)";
+  fire(a.jumper, [{ transform: Y(0) }, { transform: Y(height), offset: 0.45, easing: "ease-in" }, { transform: Y(0) }], { duration: ms, easing: "ease-out", fill: "none" });
+}
+
+// Puts dish i on the table. Each one comes with another wall colour: another restaurant.
+function serve(i) {
+  dishes.forEach((d, k) => d.classList.toggle("in", k === i));
+  ["d2", "d3", "d4"].forEach((c, k) => scenes.dinner.classList.toggle(c, k + 1 === i));
+  Sound.plip(i + 2);
+  bounce(pals["d-her"], 3.4, 420);
+  later(() => bounce(pals["d-me"], 3.4, 420), 130);
+}
+
+/* ---------- The penguins' moves ---------- */
+// One hop: crouch, fly dx box units sideways and height up, leaning into it, then land with a squash.
+// A quiet hop makes no sound (for when the two hop together).
+function hop(a, dx, height, ms, quiet) {
+  if (calm) { place(a, a.x + dx); return Promise.resolve(); }
+  const from = a.x, to = a.x + dx, lean = Math.sign(dx) * 7;
+  const X = (v) => "translateX(" + (v * u).toFixed(1) + "px)";
+  const Y = (v) => "translateY(" + (-v * u).toFixed(1) + "px)";
+  const pose = (sx, sy, turn) => "scale(" + sx + "," + sy + ") rotate(" + turn + "deg)";
+  place(a, to);
+  if (!quiet) Sound.boing();
+  fire(a.el, [
+    { transform: X(from), offset: 0 }, { transform: X(from), offset: 0.12 },
+    { transform: X(to), offset: 0.86 }, { transform: X(to), offset: 1 },
+  ], { duration: ms, fill: "none" });
+  fire(a.jumper, [
+    { transform: Y(0), offset: 0 },
+    { transform: Y(0), offset: 0.12, easing: "cubic-bezier(.33,1,.68,1)" },
+    { transform: Y(height), offset: 0.49, easing: "cubic-bezier(.32,0,.67,0)" },
+    { transform: Y(0), offset: 0.86 },
+    { transform: Y(0), offset: 1 },
+  ], { duration: ms, fill: "none" });
+  fire(a.shadow, [
+    { transform: "scale(1)", opacity: 1, offset: 0 }, { transform: "scale(1.06)", opacity: 1, offset: 0.12 },
+    { transform: "scale(.6)", opacity: 0.5, offset: 0.49 }, { transform: "scale(1.08)", opacity: 1, offset: 0.88 },
+    { transform: "scale(1)", opacity: 1, offset: 1 },
+  ], { duration: ms, fill: "none" });
+  later(() => puff(to, a.fy), ms * 0.86);
+  return play(a.body, [
+    { transform: pose(1, 1, 0), offset: 0 },
+    { transform: pose(1.1, 0.88, 0), offset: 0.12 },
+    { transform: pose(0.93, 1.09, lean), offset: 0.28 },
+    { transform: pose(1, 1, lean * 0.6), offset: 0.49 },
+    { transform: pose(0.95, 1.06, 0), offset: 0.8 },
+    { transform: pose(1.15, 0.83, 0), offset: 0.9 },
+    { transform: pose(1, 1, 0), offset: 1 },
+  ], { duration: ms, fill: "none" });
+}
+// A wave of the flipper.
+function wave(a) {
+  a.el.classList.remove("wave");
+  void a.el.offsetWidth;
+  a.el.classList.add("wave");
+  later(() => a.el.classList.remove("wave"), 1800);
+}
+
+/* ---------- Captions ---------- */
+function say(text) {
+  const old = caption.lastElementChild;
+  if (old) {
+    fire(old, [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(" + (-2.4 * u).toFixed(1) + "px)" }],
+      { duration: 280, easing: "ease-in" }).then(() => old.remove());
+  }
+  if (!text) return;
+  const p = document.createElement("p");
+  p.className = "halo";
+  text.split(" ").forEach((word, i) => {
+    const s = document.createElement("span");
+    s.textContent = word;
+    p.append(s, " ");
+    fire(s, [{ opacity: 0, transform: "translateY(" + (1.8 * u).toFixed(1) + "px) scale(.82)" }, { opacity: 1, transform: "none" }],
+      { duration: 440, delay: (old ? 240 : 0) + i * 75, easing: "cubic-bezier(.3,1.5,.5,1)" });
+  });
+  caption.appendChild(p);
+}
+
+/* ---------- The sequence ---------- */
+async function openEnvelope() {
+  const part = (name) => envelope.querySelector(name);
+  const settle = getComputedStyle(envelope).transform;        // stop the gentle bobbing without a jolt
+  scene.classList.add("started");
+  envelope.classList.add("open");
+  fire(envelope, [{ transform: settle }, { transform: "none" }], { duration: 180, fill: "none", easing: "ease-out" });
+  Sound.pop();
+  later(() => Sound.music(), 550);
+  burst(50, 77, calm ? 3 : 7, { reach: 16, size: [2.6, 4.2], time: [600, 900] });
+  await play(part(".seal"), [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.8)", opacity: 0 }], { duration: 260, easing: "ease-out" });
+  await play(part(".flap-shut"), [{ transform: "scaleY(1)" }, { transform: "scaleY(0)" }], { duration: 180, easing: "ease-in" });
+  await play(part(".flap-open"), [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 300, easing: "cubic-bezier(.3,1.6,.5,1)" });
+  envelope.classList.add("happy");
+  Sound.chime();
+  fire(part(".letter"), [{ transform: "translateY(0)" }, { transform: "translateY(-33.6%)" }], { duration: 640, easing: "cubic-bezier(.25,1.3,.4,1)" });
+  await pause(320);
+  burst(50, 60, calm ? 6 : 15, { reach: 36, size: [3.6, 7], time: [1000, 1700] });
+  await pause(1400);
+  await play(envelope, [
+    { transform: "translateY(0) scale(1) rotate(0deg)", opacity: 1 },
+    { transform: "translateY(" + (26 * u).toFixed(1) + "px) scale(.5) rotate(-12deg)", opacity: 0 },
+  ], { duration: 520, easing: "cubic-bezier(.5,0,.9,.5)" });
+  envelope.style.visibility = "hidden";
+}
+
+async function arrive() {
+  say(CARD.hello[0] || "");
+  if (calm) {
+    place(hero, 0);
+    hero.el.style.opacity = 1;
+    await play(hero.el, [{ opacity: 0 }, { opacity: 1 }], { duration: 700, fill: "none" });
+  } else {
+    const start = -(scene.clientWidth / 2 / u + 24);          // just off the left edge, however wide the screen
+    const hops = Math.max(4, Math.min(6, Math.round(-start / 19)));
+    place(hero, start);
+    hero.el.style.opacity = 1;
+    for (let i = 0; i < hops; i++) await hop(hero, -start / hops, i === hops - 1 ? 9 : 12.5, 500);
+    place(hero, 0);
+  }
+  await pause(250);
+  wave(hero);
+  popHeart(73, 106, 9);
+  Sound.chime();
+  await tell(CARD.hello.slice(1));
+  say("");
+  await pause(320);
+}
+
+// Shows the lines one after another; `during(i)` runs as line i appears.
+async function tell(lines, during) {
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i]) continue;
+    say(lines[i]);
+    if (during) during(i);
+    await pause(readTime(lines[i]));
+  }
+}
+// How long a line stays up: longer lines get more time.
+const readTime = (text) => 1500 + text.length * 52;
+
+// Starts a chapter on its own page: turn to it, then show the chapter's name.
+async function openPage(name, n) {
+  say("");
+  chapter("");
+  await turnTo(name);
+  scene.classList.add("reading");
+  chapter(CARD.chapters[n]);
+  await pause(450);
+}
+
+// 1 · The mirror. She says the phrase; the other one goes to look, and understands.
+async function mirrorChapter() {
+  const pg = scenes.mirror, she = pals["m-her"], me = pals["m-me"];
+  await openPage("mirror", 0);
+  await tell(CARD.mirror);
+  bounce(she, 5, 460);
+  await speak(CARD.phrase, 5, 74, 111, 26);
+  await pause(2500);
+  mark("?", 86, 110);
+  Sound.plip(3);
+  await pause(1900);
+  await hush();
+  say(CARD.looked[0]);
+  pg.classList.add("hung");                        // the mirror pops onto the wall
+  Sound.swish();
+  await pause(550);
+  await Promise.all([hop(me, -11, 9, 480), hop(she, -8, 6, 480, true)]);
+  await hop(me, -11, 9, 480);
+  await pause(350);
+  pg.classList.add("seen");                        // and there, in the glass…
+  Sound.sparkle();
+  await pause(950);
+  say(CARD.looked[1]);
+  mark("!", 75, 113);
+  she.el.classList.add("shut");
+  burst(50, 86, calm ? 5 : 12, { reach: 30, size: [3, 6.4], time: [1000, 1700] });
+  await pause(450);
+  await hop(me, 0, 10, 520);
+  await pause(1400);
+  say(CARD.looked[2]);
+  popHeart(34, 113, 9);
+  Sound.chime();
+  await Promise.all([hop(me, 0, 7, 500, true), hop(she, 0, 7, 500, true)]);
+  await pause(2200);
+}
+
+// Gets a penguin down from where it sits: one hop, landing on the ground.
+function getDown(a, dx, feet) {
+  a.el.style.setProperty("--feet", feet);
+  a.fy = feet;
+  return hop(a, dx, 6, 480);
+}
+
+// 2 · The letter: she hands it over; it gets read, and not understood; and off they go to eat chicken.
+async function letterChapter() {
+  const pg = scenes.letter, she = pals["l-her"], me = pals["l-me"];
+  await openPage("letter", 1);
+  say(CARD.letter[0]);
+  await pause(1100);
+  bounce(she, 4, 420);
+  pg.classList.add("gave");                        // the envelope crosses the bench
+  Sound.swish();
+  await pause(1900);
+  say(CARD.letter[1]);
+  pg.classList.add("read");                        // and opens above the two of them
+  Sound.pop();
+  await pause(2500);
+  say(CARD.letter[2]);
+  mark("?", 79, 106);
+  Sound.plip(3);
+  await pause(readTime(CARD.letter[2]));
+  say(CARD.letter[3]);
+  await getDown(me, 9, 153);                       // up from the bench…
+  await pause(200);
+  await getDown(she, -9, 153);
+  await pause(450);
+  pg.classList.add("eat");                         // …and to another place: a table, a plate of chicken
+  Sound.plip(5);
+  bounce(she, 3.4, 420);
+  later(() => bounce(me, 3.4, 420), 130);
+  await pause(2700);
+  say(CARD.letter[4]);
+  pg.classList.add("yes");                         // the letter comes back, and now it can be read
+  Sound.sparkle();
+  mark("!", 88, 113);
+  she.el.classList.add("shut");
+  burst(50, 78, calm ? 5 : 12, { reach: 28, size: [3, 6.4], time: [1000, 1700] });
+  await pause(800);
+  popHeart(50, 121, 9);
+  Sound.chime();
+  await Promise.all([hop(me, 0, 8, 500, true), hop(she, 0, 8, 500, true)]);
+  await pause(2500);
+}
+
+// 3 · The beach: the first kiss, at sunset; and some time later, in the same place under the moon, "Te amo".
+async function beachChapter() {
+  const pg = scenes.beach, she = pals["b-her"], me = pals["b-me"];
+  await openPage("beach", 2);
+  say(CARD.beach[0]);
+  await pause(readTime(CARD.beach[0]));
+  await Promise.all([hop(she, 7.5, 5, 520, true), hop(me, -7.5, 5, 520)]);
+  await pause(500);
+  say(CARD.beach[1]);
+  pg.classList.add("kiss");                        // they lean in, eyes closed, with the sun going down behind them
+  she.el.classList.add("shut");
+  me.el.classList.add("shut");
+  await pause(450);
+  popHeart(50, 110, 9);
+  Sound.chime();
+  burst(50, 115, calm ? 5 : 10, { reach: 26, size: [3, 6], time: [1000, 1700] });
+  await pause(3300);
+  pg.classList.remove("kiss");
+  she.el.classList.remove("shut");
+  me.el.classList.remove("shut");
+  await pause(1000);
+
+  // Time goes by: the two fade away, night falls, the moon comes up, and now there is a log to sit on.
+  say(CARD.beach[2]);
+  pg.classList.add("away");
+  await pause(700);
+  place(she, she.home);
+  place(me, me.home);
+  pg.classList.add("late");
+  later(() => Sound.sparkle(), 1700);
+  await pause(4000);
+  pg.classList.remove("away");                     // and here they are again, side by side on it
+  say(CARD.beach[3]);
+  await pause(750);
+  bounce(she, 3, 420);
+  later(() => bounce(me, 3, 420), 160);
+  await pause(readTime(CARD.beach[3]) - 750);
+  await Promise.all([hop(she, 7.5, 5, 520, true), hop(me, -7.5, 5, 520)]);
+  await pause(350);
+  say(CARD.beach[4]);
+  await pause(readTime(CARD.beach[4]) - 500);
+  bounce(me, 5, 460);
+  await speak(CARD.said, 51.5, 34, 110, 68.5);
+  await pause(1600);
+  bounce(she, 6, 460);
+  popHeart(50, 104, 9);
+  Sound.chime();
+  burst(50, 112, calm ? 5 : 10, { reach: 26, size: [3, 6], time: [1000, 1700] });
+  await pause(2500);
+  await hush();
+  pg.classList.add("snug");                        // they lean together, and a star falls
+  await tell(CARD.beach.slice(5));
+}
+
+// 4 · The concert: they dance, then cheer.
+async function concertChapter() {
+  const pg = scenes.concert, she = pals["c-her"], me = pals["c-me"];
+  await openPage("concert", 3);
+  say(CARD.concert[0]);
+  await pause(readTime(CARD.concert[0]));
+  say(CARD.concert[1]);
+  pg.classList.add("cheer");
+  Sound.sparkle();
+  await Promise.all([hop(she, 0, 9, 520, true), hop(me, 0, 9, 520)]);
+  popHeart(50, 112, 8.5);
+  await pause(2700);
+}
+
+// 5 · Restaurants: one dish after another, each in a different place.
+async function dinnerChapter() {
+  const pg = scenes.dinner, she = pals["d-her"], me = pals["d-me"];
+  await openPage("dinner", 4);
+  say(CARD.dinner[0]);
+  await pause(450);
+  serve(0);
+  await pause(2100);
+  say(CARD.dinner[1]);
+  serve(1);
+  await pause(1500);
+  serve(2);
+  await pause(1500);
+  serve(3);
+  await pause(1500);
+  say(CARD.dinner[2]);
+  pg.classList.add("yum");
+  she.el.classList.add("shut");
+  me.el.classList.add("shut");
+  popHeart(50, 120, 8.5);
+  Sound.chime();
+  burst(50, 126, calm ? 5 : 10, { reach: 26, size: [3, 6], time: [1000, 1700] });
+  await pause(3200);
+}
+
+// 6 · The movies: popcorn, a hero on the screen, and a line borrowed from one of those films.
+async function moviesChapter() {
+  const pg = scenes.movies, she = pals["f-her"], me = pals["f-me"];
+  await openPage("movies", 5);
+  say(CARD.movies[0]);
+  await pause(900);
+  bounce(she, 3.4, 420);
+  later(() => bounce(me, 3.4, 420), 130);
+  await pause(readTime(CARD.movies[0]) - 900);
+  say(CARD.movies[1]);
+  Sound.plip(4);
+  await Promise.all([hop(she, 0, 6, 460, true), hop(me, 0, 6, 460, true)]);
+  await pause(readTime(CARD.movies[1]) - 460);
+  say(CARD.movies[2]);
+  pg.classList.add("cozy");                        // they lean on each other
+  she.el.classList.add("shut");
+  popHeart(50, 113, 9);
+  Sound.chime();
+  burst(50, 118, calm ? 5 : 10, { reach: 26, size: [3, 6], time: [1000, 1700] });
+  await pause(3300);
+}
+
+// 7 · The trips: a cruise ship, a castle with fireworks, a roller coaster.
+function visit(i) {
+  ["v1", "v2", "v3"].forEach((c, k) => scenes.trips.classList.toggle(c, k === i));
+  scene.classList.toggle("dark", i === 1);         // the castle is seen at night
+  Sound.plip(i + 3);
+  bounce(pals["v-her"], 3.4, 420);
+  later(() => bounce(pals["v-me"], 3.4, 420), 130);
+}
+async function tripsChapter() {
+  const pg = scenes.trips, she = pals["v-her"], me = pals["v-me"];
+  await openPage("trips", 6);
+  say(CARD.trips[0]);
+  await pause(readTime(CARD.trips[0]) + 400);
+  say(CARD.trips[1]);
+  visit(1);
+  await pause(3200);
+  say(CARD.trips[2]);
+  visit(2);
+  await pause(3200);
+  say(CARD.trips[3]);
+  pg.classList.add("cozy");
+  she.el.classList.add("shut");
+  me.el.classList.add("shut");
+  popHeart(50, 113, 9);
+  Sound.chime();
+  burst(50, 118, calm ? 5 : 10, { reach: 26, size: [3, 6], time: [1000, 1700] });
+  await pause(readTime(CARD.trips[3]) + 300);
+}
+
+// Brings some of the little ones in from one side, in two hops, side by side.
+async function runIn(list, from) {
+  list.forEach((a) => { place(a, a.home + from); a.el.classList.add("in"); });
+  for (let i = 0; i < 2; i++) await Promise.all(list.map((a, k) => hop(a, -from / 2, 7, 440, k > 0)));
+}
+// A hop that lands higher up than it started: onto somebody's head.
+function hopUp(a, dx, feet, height, ms) {
+  const rise = a.fy - feet, from = a.x, to = a.x + dx;
+  a.el.style.setProperty("--feet", feet);
+  a.fy = feet;
+  place(a, to);
+  if (calm) return Promise.resolve();
+  const X = (v) => "translateX(" + (v * u).toFixed(1) + "px)";
+  const Y = (v) => "translateY(" + (-v * u).toFixed(1) + "px)";
+  Sound.boing();
+  fire(a.el, [
+    { transform: X(from), offset: 0 }, { transform: X(from), offset: 0.1 },
+    { transform: X(to), offset: 0.9 }, { transform: X(to), offset: 1 },
+  ], { duration: ms, fill: "none" });
+  return play(a.jumper, [
+    { transform: Y(-rise), offset: 0 },
+    { transform: Y(-rise), offset: 0.1, easing: "cubic-bezier(.33,1,.68,1)" },
+    { transform: Y(height), offset: 0.6, easing: "cubic-bezier(.32,0,.67,0)" },
+    { transform: Y(0), offset: 0.9 },
+    { transform: Y(0), offset: 1 },
+  ], { duration: ms, fill: "none" });
+}
+
+// 8 · The family: her nieces and nephews come running, one climbs up on a head, and everybody ends up in the picture on the wall.
+async function familyChapter() {
+  const pg = scenes.family, she = pals["s-her"], me = pals["s-me"], small = pals["s-k3"];
+  const girls = [pals["s-k1"], pals["s-k2"]], boys = [pals["s-k4"], pals["s-k5"]];
+  await openPage("family", 7);
+  say(CARD.family[0]);
+  await pause(readTime(CARD.family[0]) + 300);
+  say(CARD.family[1]);
+  pg.classList.add("cozy");
+  popHeart(49, 113, 8);
+  Sound.chime();
+  await pause(readTime(CARD.family[1]) + 500);
+  pg.classList.remove("cozy");
+  say(CARD.family[2]);
+  // the girls come in from one side, hand in hand, and the boys from the other
+  runIn(girls, -36).catch(() => {});
+  await pause(560);
+  await runIn(boys, 40);
+  // the smallest one takes the short way: up
+  small.el.style.setProperty("--feet", 160);
+  small.fy = 160;
+  place(small, small.home + 43);
+  small.el.classList.add("in", "walk");
+  await hop(small, -18, 7, 440);
+  small.el.classList.remove("walk");
+  await hopUp(small, -25, small.feet0, 12, 660);
+  me.el.classList.add("shut");
+  Sound.pop();
+  bounce(me, 2.4, 420);
+  bounce(small, 2.4, 420);
+  popHeart(50 + me.x + 17, 112, 6);
+  await pause(1500);
+  // and then: the family picture
+  say(CARD.family[3]);
+  [she, me, small].concat(girls, boys[0]).forEach((a) => a.el.classList.add("cheer"));
+  she.el.classList.add("shut");
+  if (!calm) fire(pg.querySelector(".s-flash"), [{ opacity: 0 }, { opacity: 0.95, offset: 0.16 }, { opacity: 0 }], { duration: 600, fill: "none" });
+  Sound.sparkle();
+  await pause(240);
+  pg.classList.add("snap");
+  await pause(380);
+  Sound.chime();
+  burst(50, 96, calm ? 5 : 11, { reach: 30, size: [3, 6], time: [1000, 1700] });
+  await pause(readTime(CARD.family[3]) + 1100);
+}
+
+// 9 · Today, back on the snow: the pebble, then the phrase said back, and her tap on the mirror.
+async function todayChapter() {
+  say("");
+  chapter("");
+  place(hero, HIS);
+  place(her, HERS);
+  her.el.style.opacity = 1;
+  await closeBook();
+  chapter(CARD.chapters[8]);
+  await pause(300);
+  wave(hero);
+  wave(her);
+  await tell(CARD.today);
+
+  // The pebble shows up over the head of the one who gives it, then flies down to rest between the two.
+  const middle = (HIS + HERS) / 2, dx = HIS - middle;
+  const fly = (x, y, size, turn) => "translate(" + (x * u).toFixed(1) + "px," + (y * u).toFixed(1) + "px) scale(" + size + ") rotate(" + turn + "deg)";
+  say(CARD.pebble[0]);
+  Sound.plip(4);
+  if (calm) fire(pebble, [{ opacity: 0 }, { opacity: 1 }], { duration: 600 });
+  else fire(pebble, [
+    { opacity: 0, transform: fly(dx, -40, 0.2, -30) },
+    { opacity: 1, transform: fly(dx, -50, 1.5, 6), offset: 0.7 },
+    { opacity: 1, transform: fly(dx, -49, 1.4, 0) },
+  ], { duration: 620, easing: "ease-out" });
+  await pause(readTime(CARD.pebble[0]));
+  say(CARD.pebble[1]);
+  await pause(readTime(CARD.pebble[1]));
+  say(CARD.pebble[2]);
+  if (calm) await pause(1300);
+  else await play(pebble, [
+    { opacity: 1, transform: fly(dx, -49, 1.4, 0) },
+    { opacity: 1, transform: fly(dx * 0.45, -62, 1.3, -200), offset: 0.5, easing: "ease-in" },
+    { opacity: 1, transform: fly(0, 0, 1, -360) },
+  ], { duration: 900, easing: "ease-out" });
+  Sound.pop();
+  await hop(her, 0, 9, 520);
+  popHeart(50 + middle, 108, 9);
+  Sound.chime();
+  await pause(1700);
+
+  // Now the phrase goes back to her, and the mirror waits for her tap (after a while it shows her anyway).
+  await tell(CARD.turn);
+  bounce(hero, 5, 460);
+  await speak(CARD.mine, 28, 66, 101, 50 + HIS);
+  await pause(readTime(CARD.mine) + 500);
+  await hush();
+  say(CARD.goOn);
+  look.classList.add("on");
+  look.disabled = false;
+  Sound.swish();
+  const tap = new Promise((ok) => { tapped = ok; });
+  later(() => { if (tapped) look.classList.add("ask"); }, 650);
+  later(() => { if (tapped) tapped(); }, 10000);
+  await pause(1000);
+  await tap;
+  tapped = null;
+  look.disabled = true;
+  look.classList.remove("ask");
+  look.classList.add("seen");
+  Sound.sparkle();
+  later(lightUp, 500);
+  later(() => burst(50, 76, calm ? 5 : 12, { reach: 32, size: [3, 6.4], time: [1000, 1700] }), 500);
+  await pause(1500);
+  await tell(CARD.seen);
+  say("");
+  chapter("");
+  look.classList.remove("on");
+  await pause(450);
+}
+
+async function finale() {
+  scene.classList.remove("reading");
+  lightUp();
+  scene.classList.add("final");
+  state = "final";
+  Sound.sparkle();
+  burst(50, 100, calm ? 8 : 24, { reach: 46, size: [4, 8.5], time: [1300, 2300] });
+  later(startFloating, 700);
+  later(() => Sound.finish(), 26000);
+  scene.classList.add("together");
+  Sound.chime();
+  wave(hero);
+  wave(her);
+  await pause(1900);
+  await Promise.all([hop(hero, 0, 8, 520), hop(her, 0, 8, 520, true)]);
+}
+
+async function begin() {
+  if (state !== "intro") return;
+  state = "playing";
+  Sound.wake();
+  try {
+    await openEnvelope();
+    await arrive();
+    await mirrorChapter();
+    await letterChapter();
+    await beachChapter();
+    await concertChapter();
+    await dinnerChapter();
+    await moviesChapter();
+    await tripsChapter();
+    await familyChapter();
+    await todayChapter();
+    await finale();
+  } catch (err) {
+    if (!(err instanceof Stopped)) throw err;
+  }
+}
+
+// Puts everything back to the sealed envelope.
+function reset() {
+  run++;
+  timers.forEach(clearTimeout);
+  timers.clear();
+  clearInterval(floating);
+  floating = 0;
+  animations.forEach((a) => a.cancel());
+  animations.clear();
+  Sound.stopMusic();
+  fx.textContent = "";
+  caption.textContent = "";
+  bubble.textContent = "";
+  chap.textContent = "";
+  chap.classList.remove("on");
+  scene.classList.remove("started", "final", "reading", "dark", "together");
+  for (const key in scenes) scenes[key].className = scenes[key].dataset.base;
+  page = null;
+  dishes.forEach((d) => d.classList.remove("in"));
+  tapped = null;
+  look.disabled = true;
+  look.className = "";
+  envelope.classList.remove("open", "happy");
+  envelope.style.visibility = "";
+  decor.forEach((d) => d.classList.remove("bloom"));
+  [hero, her].forEach((a) => { a.el.style.opacity = ""; a.el.classList.remove("wave"); place(a, 0); });
+  for (const id in pals) sendHome(pals[id]);
+  state = "intro";
+}
+
+/* ---------- Setting up ---------- */
+function personalise() {
+  const to = CARD.to.trim(), from = CARD.from.trim();
+  $("introTitle").textContent = to ? to + ", tienes una carta" : "Tienes una carta";
+  $("toName").textContent = to || "ti";
+  $("toName").style.setProperty("--fit", Math.min(1, 9 / Math.max(1, (to || "ti").length)).toFixed(2));
+  $("dear").textContent = to || "mi amor";
+  $("closing").textContent = CARD.closing;
+  if (CARD.wish) { $("wish").textContent = CARD.wish; $("wish").hidden = false; }
+  if (from) { $("from").textContent = from; $("sign").hidden = false; }
+
+  const facts = [];
+  if (CARD.years > 0) facts.push(CARD.years === 1 ? "1 año" : CARD.years + " años");
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(CARD.since);
+  if (m) {
+    const days = Math.floor((Date.now() - new Date(+m[1], m[2] - 1, +m[3]).getTime()) / 86400000);
+    if (days > 0) facts.push(days.toLocaleString("es") + (days === 1 ? " día" : " días"));
+  }
+  if (facts.length) { $("fact").textContent = facts.join(" · ") + " a tu lado"; $("fact").hidden = false; }
+
+  // Each letter of the title gets its own span so it can drop in and wave.
+  let i = 0;
+  document.querySelectorAll("#title .row").forEach((row) => {
+    const text = row.textContent;
+    row.textContent = "";
+    for (const ch of text) {
+      const s = document.createElement("span");
+      s.className = "ch";
+      s.style.setProperty("--i", i++);
+      s.textContent = ch;
+      row.appendChild(s);
+    }
+  });
+}
+
+personalise();
+measure();
+if (window.ResizeObserver) new ResizeObserver(measure).observe(scene);
+window.addEventListener("resize", measure);
+
+scene.addEventListener("click", (event) => {
+  if (state === "intro" && !event.target.closest("#sound")) begin();
+});
+look.addEventListener("click", () => {
+  if (!tapped) return;
+  const ok = tapped;
+  tapped = null;
+  Sound.pop();
+  fire(look, [{ transform: "scale(1)" }, { transform: "scale(.94)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 240, fill: "none", easing: "ease-out" });
+  ok();
+});
+$("again").addEventListener("click", () => {
+  reset();
+  scene.classList.add("started");             // the sealed envelope comes back, without the opening words
+  later(begin, 500);
+});
+$("sound").addEventListener("click", (event) => {
+  const on = !Sound.isOn();
+  Sound.setOn(on);
+  if (on && state !== "intro") Sound.wake();
+  event.currentTarget.setAttribute("aria-pressed", String(on));
+});
+document.addEventListener("visibilitychange", () => Sound.hush(document.hidden));
+</script>
+</body>
+</html>
